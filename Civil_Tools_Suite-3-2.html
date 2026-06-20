@@ -1,0 +1,2552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Civil Tools Suite by Gulam Rabbani — Free online civil engineering tools including L-Section Profile Generator and GeoConvert Pro. Convert KML, KMZ, DXF, GeoJSON, CSV files instantly in your browser. No installation required.">
+<meta name="keywords" content="civil engineering tools, L-section tool, GeoConvert Pro, KML to DXF, KMZ converter, longitudinal section, road profile, civil survey tools, Gulam Rabbani">
+<meta name="author" content="Gulam Rabbani">
+<meta property="og:title" content="Civil Tools Suite — Gulam Rabbani">
+<meta property="og:description" content="Free online civil engineering tools: L-Section Profile Generator & GeoConvert Pro. Browser-based, no install needed.">
+<meta property="og:type" content="website">
+<title>Civil Tools Suite — Gulam Rabbani</title>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3212856514892037"
+     crossorigin="anonymous"></script>
+<style>
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{height:100%; overflow:hidden;}
+  body{
+    font-family:Arial, Helvetica, sans-serif;
+    display:flex;
+    flex-direction:column;
+    background:#0c0e12;
+    height:100vh;
+    height:100dvh;
+    overflow:hidden;
+  }
+  .suite-nav{
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    gap:0;
+    background:#0f2d44;
+    border-bottom:2px solid #1F4E79;
+    height:50px;
+    padding:0 10px;
+  }
+  .suite-title{
+    color:#9cc4e4;
+    font-size:11px;
+    font-weight:bold;
+    letter-spacing:.5px;
+    margin-right:18px;
+    white-space:nowrap;
+  }
+  .suite-tabs{
+    display:flex;
+    gap:6px;
+    height:100%;
+    flex:1;
+  }
+  .suite-tab{
+    background:transparent;
+    border:none;
+    border-bottom:3px solid transparent;
+    color:#9cc4e4;
+    font-family:Arial, sans-serif;
+    font-size:12.5px;
+    font-weight:bold;
+    letter-spacing:.3px;
+    padding:0 16px;
+    cursor:pointer;
+    height:100%;
+    display:flex;
+    align-items:center;
+    transition:all .15s;
+  }
+  .suite-tab:hover{
+    color:#ffffff;
+    background:rgba(255,255,255,0.06);
+  }
+  .suite-tab.active{
+    color:#ffffff;
+    border-bottom:3px solid #4f8ef7;
+    background:rgba(79,142,247,0.12);
+  }
+  .suite-frames{
+    flex:1;
+    position:relative;
+    overflow:hidden;
+    min-height:0;
+  }
+  .suite-frame-wrap{
+    position:absolute;
+    top:0; left:0; right:0; bottom:0;
+    display:none;
+  }
+  .suite-frame-wrap.active{
+    display:block;
+  }
+  .suite-frame-wrap iframe{
+    width:100%;
+    height:100%;
+    border:none;
+    display:block;
+    background:#fff;
+  }
+</style>
+</head>
+<body>
+
+<div class="suite-nav">
+  <div class="suite-title">CIVIL TOOLS SUITE</div>
+  <div class="suite-tabs">
+    <button class="suite-tab active" id="tabBtn-lsection" onclick="switchTool('lsection')">📐 L-Section Tool</button>
+    <button class="suite-tab" id="tabBtn-geoconvert" onclick="switchTool('geoconvert')">🌍 GeoConvert Pro</button>
+    <button class="suite-tab" id="tabBtn-about" onclick="switchTool('about')">ℹ️ About</button>
+    <button class="suite-tab" id="tabBtn-contact" onclick="switchTool('contact')">✉️ Contact</button>
+  </div>
+</div>
+
+<div class="suite-frames">
+  <div class="suite-frame-wrap active" id="wrap-lsection">
+    <iframe id="frame-lsection" srcdoc="<!DOCTYPE html>
+<html lang=&quot;en&quot;>
+<head>
+<meta charset=&quot;UTF-8&quot;>
+<title>L-Section Profile — Data Input Sheet</title>
+<script src=&quot;https://checkout.razorpay.com/v1/checkout.js&quot;></script>
+<style>
+  :root{
+    --navy:#1F4E79;
+    --blue:#2E75B6;
+    --inputbg:#DDEEFF;
+    --inputtext:#0000FF;
+    --notebg:#FFF2CC;
+    --notetext:#595959;
+    --border:#9fb6c9;
+    --black:#000000;
+    --row-alt:#F4F8FC;
+  }
+  *{box-sizing:border-box;}
+  body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#e9edf1;
+    margin:0;
+    padding:18px;
+    color:#1a1a1a;
+  }
+  .sheet{
+    max-width:1020px;
+    margin:0 auto;
+    background:#ffffff;
+    border:1px solid var(--border);
+    box-shadow:0 1px 4px rgba(0,0,0,0.12);
+  }
+  .author-bar{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:#0f2d44;
+    padding:8px 14px;
+  }
+  .author-bar img{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid #5fa8e0;
+  }
+  .author-bar .name{
+    color:#fff;
+    font-size:12.5px;
+    font-weight:bold;
+    letter-spacing:.2px;
+  }
+  .author-bar .role{
+    color:#9cc4e4;
+    font-size:10px;
+  }
+  .title-bar{
+    background:var(--navy);
+    color:#fff;
+    font-size:16px;
+    font-weight:bold;
+    text-align:center;
+    padding:10px 8px;
+    letter-spacing:.3px;
+  }
+  .settings-bar{
+    background:var(--blue);
+    color:#fff;
+    font-size:11px;
+    font-weight:bold;
+    text-align:center;
+    padding:5px 8px;
+  }
+  table.settings{
+    width:100%;
+    border-collapse:collapse;
+  }
+  table.settings td{
+    border:1px solid var(--border);
+    padding:5px 8px;
+    font-size:12px;
+  }
+  table.settings td.label{
+    font-weight:bold;
+    width:32%;
+    background:#fff;
+  }
+  table.settings td.val{
+    background:var(--inputbg);
+    text-align:center;
+  }
+  table.settings input{
+    width:100%;
+    border:none;
+    background:transparent;
+    color:var(--inputtext);
+    font-family:Arial, sans-serif;
+    font-size:12px;
+    text-align:center;
+    outline:none;
+  }
+  .legend{
+    background:var(--notebg);
+    color:var(--notetext);
+    font-size:10.5px;
+    text-align:center;
+    padding:4px 6px;
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+  }
+  .table-title{
+    background:var(--navy);
+    color:#fff;
+    font-size:12px;
+    font-weight:bold;
+    text-align:center;
+    padding:6px;
+  }
+  .paste-zone{
+    display:flex;
+    gap:10px;
+    padding:10px 12px;
+    background:#fdf8e8;
+    border-bottom:1px solid var(--border);
+    flex-wrap:wrap;
+    align-items:flex-start;
+  }
+  .paste-col{
+    flex:1;
+    min-width:220px;
+  }
+  .paste-col label{
+    display:block;
+    font-size:10.5px;
+    font-weight:bold;
+    color:#7a5b00;
+    margin-bottom:3px;
+  }
+  .paste-col textarea{
+    width:100%;
+    height:54px;
+    font-family:Consolas, monospace;
+    font-size:11px;
+    border:1px solid #c9a227;
+    border-radius:3px;
+    padding:4px 6px;
+    resize:vertical;
+    color:#0000FF;
+  }
+  .paste-col .hint-small{
+    font-size:9px;
+    color:#8a7a3a;
+    margin-top:2px;
+  }
+  .btn-paste{
+    align-self:flex-end;
+    background:#c9a227;
+    border:1px solid #8a6d10;
+    color:#fff;
+    font-weight:bold;
+    font-size:11px;
+    padding:9px 14px;
+    border-radius:3px;
+    cursor:pointer;
+    height:fit-content;
+    margin-top:18px;
+  }
+  .btn-paste:hover{ background:#a9851c; }
+  .table-wrap{
+    overflow-x:auto;
+    max-height:520px;
+    overflow-y:auto;
+  }
+  table.data{
+    width:100%;
+    border-collapse:collapse;
+    font-size:11.5px;
+  }
+  table.data th{
+    background:var(--blue);
+    color:#fff;
+    font-weight:bold;
+    text-align:center;
+    padding:6px 4px;
+    border:1px solid var(--border);
+    white-space:pre-line;
+    position:sticky;
+    top:0;
+    z-index:2;
+  }
+  table.data td{
+    border:1px solid var(--border);
+    padding:3px 4px;
+    text-align:center;
+  }
+  table.data tr:nth-child(even) td{ background:var(--row-alt); }
+  table.data td.sr{ color:#000; }
+  table.data td input.manual{
+    width:100%;
+    border:none;
+    background:transparent;
+    color:var(--inputtext);
+    font-family:Arial, sans-serif;
+    font-size:11.5px;
+    text-align:center;
+    outline:none;
+  }
+  table.data td.auto{ color:var(--black); font-family:Arial, sans-serif; }
+  table.data td input.remark{
+    width:100%;
+    border:none;
+    background:transparent;
+    font-family:Arial, sans-serif;
+    font-size:11px;
+    text-align:left;
+    outline:none;
+  }
+  .row-controls{
+    display:flex;
+    gap:8px;
+    padding:10px;
+    background:#f3f6f9;
+    border-top:1px solid var(--border);
+    flex-wrap:wrap;
+  }
+  button{
+    font-family:Arial, sans-serif;
+    font-size:12px;
+    font-weight:bold;
+    padding:8px 14px;
+    border:1px solid #154165;
+    border-radius:3px;
+    cursor:pointer;
+    color:#fff;
+  }
+  .btn-del{ background:#a33b3b; }
+  .btn-del:hover{ background:#872f2f; }
+  .btn-generate{
+    background:#1F4E79;
+    font-size:13px;
+    padding:10px 18px;
+  }
+  .btn-generate:hover{ background:#163a5c; }
+  .footer-bar{
+    display:flex;
+    justify-content:center;
+    padding:14px;
+    background:#fafbfc;
+    border-top:2px solid var(--navy);
+  }
+  .hint{
+    font-size:10.5px;
+    color:#666;
+    text-align:center;
+    padding:6px 10px 14px;
+  }
+  .sr-input{ width:28px; text-align:center; border:none; background:transparent; font-family:Arial; font-size:11.5px; color:#000;}
+  .row-del-btn{ padding:3px 7px; font-size:10px; }
+</style>
+</head>
+<body>
+
+<div class=&quot;sheet&quot;>
+  <div class=&quot;author-bar&quot;>
+    <img src=&quot;data:image/jpeg;base64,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&quot; alt=&quot;Gulam Rabbani&quot;>
+    <div>
+      <div class=&quot;name&quot;>Made by Gulam Rabbani</div>
+      <div class=&quot;role&quot;>AutoCAD Draftsman · Civil Infrastructure</div>
+    </div>
+  </div>
+
+  <div class=&quot;title-bar&quot;>L-SECTION PROFILE — DATA INPUT SHEET</div>
+  <div class=&quot;settings-bar&quot;>▼ SETTINGS (Change these as needed)</div>
+
+  <table class=&quot;settings&quot;>
+    <tr>
+      <td class=&quot;label&quot;>Drawing Name:</td>
+      <td class=&quot;val&quot;><input type=&quot;text&quot; id=&quot;drawingName&quot; value=&quot;L-SECTION&quot;></td>
+    </tr>
+  </table>
+
+  <div class=&quot;legend&quot;>🔵 Blue cells = Manual input &amp;nbsp;&amp;nbsp;&amp;nbsp; ⚫ Black cells = Auto formula (do not edit)</div>
+
+  <div class=&quot;table-title&quot;>CHAINAGE &amp;amp; LEVEL DATA TABLE</div>
+
+  <div class=&quot;paste-zone&quot;>
+    <div class=&quot;paste-col&quot;>
+      <label>Paste CHAINAGE column (from Excel)</label>
+      <textarea id=&quot;pasteChainage&quot; placeholder=&quot;0&amp;#10;30&amp;#10;60&amp;#10;90...&quot;></textarea>
+      <div class=&quot;hint-small&quot;>One value per line, top to bottom</div>
+    </div>
+    <div class=&quot;paste-col&quot;>
+      <label>Paste GL column (from Excel)</label>
+      <textarea id=&quot;pasteGL&quot; placeholder=&quot;161.959&amp;#10;160.786&amp;#10;160.412...&quot;></textarea>
+      <div class=&quot;hint-small&quot;>One value per line, top to bottom</div>
+    </div>
+    <button class=&quot;btn-paste&quot; onclick=&quot;applyPaste()&quot;>⇩ Apply Pasted Data</button>
+  </div>
+
+  <div class=&quot;table-wrap&quot;>
+    <table class=&quot;data&quot; id=&quot;dataTable&quot;>
+      <thead>
+        <tr>
+          <th style=&quot;width:42px;&quot;>SR<br>NO</th>
+          <th style=&quot;width:90px;&quot;>CHAINAGE<br>(m)</th>
+          <th style=&quot;width:90px;&quot;>GL<br>(m)</th>
+          <th>REMARKS</th>
+          <th style=&quot;width:34px;&quot;></th>
+        </tr>
+      </thead>
+      <tbody id=&quot;dataBody&quot;></tbody>
+    </table>
+  </div>
+
+  <div class=&quot;row-controls&quot;>
+    <button class=&quot;btn-del&quot; onclick=&quot;deleteLastRow()&quot;>− Delete Last Row</button>
+  </div>
+
+  <div class=&quot;footer-bar&quot;>
+    <button class=&quot;btn-generate&quot; onclick=&quot;generateScript()&quot;>⚙ GENERATE SCRIPT FILE (.scr)</button>
+  </div>
+  <div class=&quot;hint&quot;>
+    Download hone par browser &quot;isn't commonly downloaded&quot; warning de sakta hai — Downloads panel me warning ke saamne click karke <b>Keep</b> select karein. Fir AutoCAD/GstarCAD/ZWCAD me command <b>SCRIPT</b> se file load karein.
+  </div>
+  <div id=&quot;usageNote&quot; style=&quot;text-align:center; font-size:11px; color:#7a5b00; padding:4px 0 10px;&quot;></div>
+</div>
+
+<!-- Paywall Modal -->
+<div id=&quot;paywallOverlay&quot; style=&quot;display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.65); z-index:9999; align-items:center; justify-content:center;&quot;>
+  <div style=&quot;background:#fff; max-width:380px; width:92%; border-radius:8px; overflow:hidden; box-shadow:0 6px 24px rgba(0,0,0,0.4); font-family:Arial, sans-serif;&quot;>
+    <div style=&quot;background:#1F4E79; color:#fff; padding:14px 18px; font-weight:bold; font-size:15px;&quot;>🔒 Free Limit Khatam</div>
+    <div style=&quot;padding:18px;&quot;>
+      <p style=&quot;font-size:13px; color:#333; line-height:1.6; margin:0 0 14px;&quot;>Aapne 2 free script generate kar liye hain. Aage use karne ke liye Monthly License lein — <b>₹299 / month</b>.</p>
+
+      <button id=&quot;payBtn&quot; style=&quot;width:100%; background:#2E75B6; color:#fff; border:none; padding:11px; border-radius:5px; font-weight:bold; font-size:13.5px; cursor:pointer; margin-bottom:6px;&quot; onclick=&quot;startRazorpayPayment()&quot;>💳 Pay ₹299 &amp;amp; Get License Key</button>
+      <div id=&quot;payStatus&quot; style=&quot;font-size:11px; min-height:16px; margin-bottom:10px; color:#666;&quot;></div>
+
+      <div style=&quot;border-top:1px solid #ddd; margin:14px 0 10px; padding-top:12px;&quot;>
+        <label style=&quot;display:block; font-size:11.5px; font-weight:bold; color:#555; margin-bottom:5px;&quot;>Pehle se License Key hai? Yahan daalein:</label>
+        <div style=&quot;display:flex; gap:6px;&quot;>
+          <input id=&quot;licenseKeyInput&quot; type=&quot;text&quot; placeholder=&quot;CTS-XXXX-XXXX-XXXX&quot; style=&quot;flex:1; border:1px solid #bbb; border-radius:4px; padding:8px; font-size:12px; text-transform:uppercase;&quot;>
+          <button style=&quot;background:#1F4E79; color:#fff; border:none; padding:0 14px; border-radius:4px; font-weight:bold; cursor:pointer;&quot; onclick=&quot;activateLicenseKey()&quot;>Activate</button>
+        </div>
+        <div id=&quot;licenseMsg&quot; style=&quot;font-size:11px; margin-top:6px;&quot;></div>
+      </div>
+
+      <div style=&quot;font-size:10px; color:#999; text-align:center; margin-top:8px;&quot;>Secure payment via Razorpay (UPI / Card / Netbanking)</div>
+    </div>
+  </div>
+</div>
+
+<!-- License Key Display Modal -->
+<div id=&quot;keyDisplayOverlay&quot; style=&quot;display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.65); z-index:10000; align-items:center; justify-content:center;&quot;>
+  <div style=&quot;background:#fff; max-width:360px; width:90%; border-radius:8px; overflow:hidden; font-family:Arial, sans-serif; text-align:center;&quot;>
+    <div style=&quot;background:#2e9e4f; color:#fff; padding:14px; font-weight:bold;&quot;>🎉 License Activated</div>
+    <div style=&quot;padding:20px;&quot;>
+      <p style=&quot;font-size:12.5px; color:#444; margin-bottom:10px;&quot;>Aapki License Key (30 din valid) — ise sambhal kar rakhein:</p>
+      <div id=&quot;generatedKeyText&quot; style=&quot;background:#f3f3f3; border:1px dashed #2e9e4f; border-radius:5px; padding:12px; font-size:15px; font-weight:bold; letter-spacing:1px; color:#1F4E79; margin-bottom:14px;&quot;></div>
+      <button style=&quot;background:#1F4E79; color:#fff; border:none; padding:10px 18px; border-radius:5px; font-weight:bold; cursor:pointer;&quot; onclick=&quot;document.getElementById('keyDisplayOverlay').style.display='none'&quot;>OK, Continue</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let rows = [
+  {ch:0,    gl:161.959, remarks:&quot;&quot;},
+  {ch:30,   gl:160.786, remarks:&quot;&quot;},
+  {ch:60,   gl:160.412, remarks:&quot;&quot;},
+  {ch:90,   gl:160.140, remarks:&quot;&quot;},
+  {ch:120,  gl:159.907, remarks:&quot;&quot;},
+];
+
+// ===== License / Paywall System (backend-verified, real Razorpay) =====
+const FREE_LIMIT = 2;
+const PRICE = 299;
+
+// >>> SET THIS to your deployed backend URL (see license-backend/README.md) <<<
+const API_BASE = 'https://YOUR-BACKEND-URL.example.com';
+const RAZORPAY_KEY_ID = 'rzp_live_xxxxxxxxxxxx'; // same as backend .env RAZORPAY_KEY_ID
+
+function getUsageCount(){
+  return parseInt(localStorage.getItem('cts_usage_count') || '0', 10);
+}
+function incUsageCount(){
+  localStorage.setItem('cts_usage_count', String(getUsageCount() + 1));
+}
+function getStoredLicense(){
+  try{
+    const raw = localStorage.getItem('cts_license');
+    if(!raw) return null;
+    return JSON.parse(raw);
+  }catch(e){ return null; }
+}
+function saveLicenseLocally(key, expiry){
+  localStorage.setItem('cts_license', JSON.stringify({key, expiry}));
+}
+let _licenseCache = null; // {valid, expiry} cached after server check this session
+
+function isLicenseValidLocal(){
+  // Fast local check (used only to decide whether to re-verify with server)
+  const lic = getStoredLicense();
+  if(!lic || !lic.key || !lic.expiry) return false;
+  return Date.now() < lic.expiry;
+}
+
+async function verifyLicenseWithServer(key){
+  try{
+    const resp = await fetch(`${API_BASE}/api/validate-key`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({key})
+    });
+    const data = await resp.json();
+    return data;
+  }catch(e){
+    console.error('License validation failed', e);
+    return {valid:false, reason:'network_error'};
+  }
+}
+
+function updateUsageNote(){
+  const note = document.getElementById('usageNote');
+  if(!note) return;
+  const lic = getStoredLicense();
+  if(lic && isLicenseValidLocal()){
+    const daysLeft = Math.max(0, Math.ceil((lic.expiry - Date.now())/(24*60*60*1000)));
+    note.textContent = `✅ License Active (${lic.key}) — ${daysLeft} din baaki (server-verified on use)`;
+  } else {
+    const used = getUsageCount();
+    const left = Math.max(0, FREE_LIMIT - used);
+    note.textContent = `Free uses left: ${left} / ${FREE_LIMIT}`;
+  }
+}
+
+function showPaywall(){
+  document.getElementById('paywallOverlay').style.display = 'flex';
+  document.getElementById('payStatus').textContent = '';
+  document.getElementById('licenseMsg').textContent = '';
+  document.getElementById('licenseKeyInput').value = '';
+}
+function hidePaywall(){
+  document.getElementById('paywallOverlay').style.display = 'none';
+}
+
+async function startRazorpayPayment(){
+  const statusEl = document.getElementById('payStatus');
+  if(typeof Razorpay === 'undefined'){
+    statusEl.style.color = '#c0392b';
+    statusEl.textContent = 'Payment gateway load nahi hua. Internet check karein.';
+    return;
+  }
+  statusEl.style.color = '#666';
+  statusEl.textContent = 'Order create ho raha hai...';
+
+  let orderData;
+  try{
+    const resp = await fetch(`${API_BASE}/api/create-order`, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({})});
+    orderData = await resp.json();
+    if(!orderData.orderId) throw new Error('No order id');
+  }catch(e){
+    statusEl.style.color = '#c0392b';
+    statusEl.textContent = 'Order create nahi ho saka — backend URL (API_BASE) check karein.';
+    return;
+  }
+
+  statusEl.textContent = '';
+
+  const rzp = new Razorpay({
+    key: orderData.keyId || RAZORPAY_KEY_ID,
+    amount: orderData.amount,
+    currency: orderData.currency,
+    name: 'Civil Tools Suite',
+    description: 'L-Section Tool — Monthly License (₹' + PRICE + ')',
+    order_id: orderData.orderId,
+    handler: async function(response){
+      statusEl.style.color = '#666';
+      statusEl.textContent = 'Payment verify ho raha hai...';
+      try{
+        const verifyResp = await fetch(`${API_BASE}/api/verify-payment`, {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({
+            razorpay_order_id: response.razorpay_order_id,
+            razorpay_payment_id: response.razorpay_payment_id,
+            razorpay_signature: response.razorpay_signature
+          })
+        });
+        const verifyData = await verifyResp.json();
+        if(!verifyData.key) throw new Error(verifyData.error || 'Verification failed');
+
+        saveLicenseLocally(verifyData.key, verifyData.expiry);
+        localStorage.setItem('cts_usage_count', '0');
+        hidePaywall();
+        document.getElementById('generatedKeyText').textContent = verifyData.key;
+        document.getElementById('keyDisplayOverlay').style.display = 'flex';
+        updateUsageNote();
+      }catch(e){
+        statusEl.style.color = '#c0392b';
+        statusEl.textContent = 'Payment hua lekin verify fail — support se contact karein, payment ID: ' + (response.razorpay_payment_id || 'N/A');
+      }
+    },
+    modal: {
+      ondismiss: function(){ statusEl.textContent = ''; }
+    },
+    theme: { color: '#1F4E79' }
+  });
+  rzp.open();
+}
+
+async function activateLicenseKey(){
+  const input = document.getElementById('licenseKeyInput').value.trim().toUpperCase();
+  const msg = document.getElementById('licenseMsg');
+  if(!/^CTS-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(input)){
+    msg.style.color = '#c0392b';
+    msg.textContent = 'Invalid key format.';
+    return;
+  }
+  msg.style.color = '#666';
+  msg.textContent = 'Server se verify ho raha hai...';
+  const result = await verifyLicenseWithServer(input);
+  if(!result.valid){
+    msg.style.color = '#c0392b';
+    msg.textContent = result.reason === 'expired' ? 'Ye key expire ho chuki hai.' : 'Key valid nahi hai.';
+    return;
+  }
+  saveLicenseLocally(input, result.expiry);
+  localStorage.setItem('cts_usage_count', '0');
+  msg.style.color = '#2e9e4f';
+  msg.textContent = 'License activated!';
+  setTimeout(() => { hidePaywall(); updateUsageNote(); }, 600);
+}
+
+async function canGenerate(){
+  if(isLicenseValidLocal()){
+    // Re-verify with server so a tampered/fake localStorage entry can't bypass payment
+    const lic = getStoredLicense();
+    const result = await verifyLicenseWithServer(lic.key);
+    if(result.valid){ return true; }
+    // server says invalid/expired -> clear local copy
+    localStorage.removeItem('cts_license');
+  }
+  return getUsageCount() < FREE_LIMIT;
+}
+// ===== End License System =====
+
+function render(){
+  const body = document.getElementById('dataBody');
+  body.innerHTML = '';
+  rows.forEach((r, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class=&quot;sr&quot;><input class=&quot;sr-input&quot; value=&quot;${i+1}&quot; readonly></td>
+      <td><input class=&quot;manual&quot; type=&quot;number&quot; step=&quot;any&quot; value=&quot;${r.ch}&quot; onchange=&quot;updateField(${i},'ch',this.value)&quot;></td>
+      <td><input class=&quot;manual&quot; type=&quot;number&quot; step=&quot;any&quot; value=&quot;${r.gl}&quot; onchange=&quot;updateField(${i},'gl',this.value)&quot;></td>
+      <td><input class=&quot;remark&quot; type=&quot;text&quot; value=&quot;${r.remarks}&quot; onchange=&quot;updateField(${i},'remarks',this.value)&quot;></td>
+      <td><button class=&quot;btn-del row-del-btn&quot; onclick=&quot;deleteRow(${i})&quot;>✕</button></td>
+    `;
+    body.appendChild(tr);
+  });
+}
+
+function updateField(i, field, val){
+  rows[i][field] = (field === 'remarks') ? val : parseFloat(val) || 0;
+  render();
+}
+
+function deleteLastRow(){
+  if(rows.length > 1){ rows.pop(); render(); }
+}
+
+function deleteRow(i){
+  if(rows.length > 1){ rows.splice(i,1); render(); }
+}
+
+function parseLines(text){
+  return text.split(/\r?\n/).map(s => s.trim()).filter(s => s.length > 0).map(s => parseFloat(s.replace(',','.')));
+}
+
+function applyPaste(){
+  const chVals  = parseLines(document.getElementById('pasteChainage').value);
+  const glVals  = parseLines(document.getElementById('pasteGL').value);
+
+  const count = Math.max(chVals.length, glVals.length);
+  if(count === 0){ alert('Pehle Chainage ya GL column paste karein.'); return; }
+
+  const newRows = [];
+  for(let i = 0; i < count; i++){
+    newRows.push({
+      ch: isNaN(chVals[i]) ? (rows[i] ? rows[i].ch : 0) : chVals[i],
+      gl: isNaN(glVals[i]) ? (rows[i] ? rows[i].gl : 0) : glVals[i],
+      remarks: rows[i] ? rows[i].remarks : &quot;&quot;
+    });
+  }
+  rows = newRows;
+  render();
+}
+
+async function generateScript(){
+  if(!(await canGenerate())){ showPaywall(); return; }
+
+  const drawName = document.getElementById('drawingName').value || &quot;L-SECTION&quot;;
+
+  if(rows.length === 0){ alert('Data table khali hai.'); return; }
+
+  const vScale = 10;
+  const xStart = -60;
+  const tickLen = 3;
+  const tLen = 1.5;
+
+  const firstX = rows[0].ch;
+  const lastX = rows[rows.length - 1].ch;
+  const yAxisX = firstX;
+  const boxLeft = xStart - 5;
+
+  const interval = rows.length > 1 ? (rows[rows.length-1].ch - rows[rows.length-2].ch) : 30;
+  const closeX = lastX + interval;
+
+  // Auto datum from min GL - 1
+  let minGL = 999999;
+  rows.forEach(r => {
+    const gl = parseFloat(r.gl) || 0;
+    if(gl > 0 &amp;&amp; gl < minGL) minGL = gl;
+  });
+  const datum = Math.floor(minGL) - 1;
+
+  // Max GL
+  let maxGL = 0;
+  rows.forEach(r => { const g = parseFloat(r.gl)||0; if(g > maxGL) maxGL = g; });
+
+  const startLevel = Math.ceil(datum) + 1;
+  const endLevel = Math.floor(maxGL) + 1;
+
+  let scr = '';
+  const L = (s) => { scr += s + '\n'; };
+  const fmt3 = (v) => (parseFloat(v)||0).toFixed(3);
+  const fmt2 = (v) => (parseFloat(v)||0).toFixed(2);
+  const setLayer = (lname) => { L(`-LAYER _S ${lname} `); L('_COLOR BYLAYER'); };
+
+  L('OSMODE 0');
+  L('LTSCALE 1');
+  L('CMDECHO 0');
+
+  // Create all layers (GL + chainage + frame/grid/datum only)
+  const layerDefs = [
+    ['L-FRAME', 251], ['L-GRID', 8], ['L-DATUM', 251], ['L-DATUM-LABELS', 124],
+    ['L-TEXT', 124], ['L-LABELS', 1], ['L-CHAINAGE', 7], ['L-GL', 5]
+  ];
+  layerDefs.forEach(([lname, lcolor]) => {
+    L(`-LAYER _M ${lname} _C ${lcolor} ${lname} `);
+  });
+
+  // Y-axis vertical line
+  setLayer('L-DATUM');
+  const yTop = (endLevel - datum) * vScale;
+  L(`_LINE ${yAxisX},0 ${yAxisX},${yTop} `);
+
+  // Y-axis ticks + datum level labels
+  for(let level = startLevel; level <= endLevel; level++){
+    const yPos = (level - datum) * vScale;
+    setLayer('L-DATUM');
+    L(`_LINE ${yAxisX},${yPos} ${(yAxisX - tickLen)},${yPos} `);
+    setLayer('L-DATUM-LABELS');
+    L(`_TEXT ${(yAxisX - tickLen - 6)},${(yPos - 1)} 2 0 ${level.toFixed(0)}`);
+  }
+
+  // Datum text
+  setLayer('L-TEXT');
+  L(`_TEXT ${xStart},15 4 0 DATUM R.L.: ${fmt2(datum)}`);
+
+  // Table outer border + single row separator (Chainage / GL only -> table height 30)
+  setLayer('L-FRAME');
+  L(`_LINE ${boxLeft},0 ${closeX},0 `);
+  L(`_LINE ${boxLeft},-30 ${closeX},-30 `);
+  L(`_LINE ${boxLeft},0 ${boxLeft},-30 `);
+  L(`_LINE ${closeX},0 ${closeX},-30 `);
+  L(`_LINE ${boxLeft},-15 ${closeX},-15 `);
+
+  const sepX = firstX - (interval / 2);
+  L(`_LINE ${sepX},0 ${sepX},-30 `);
+
+  // Left label text
+  const midLabelX = (boxLeft + sepX) / 2;
+  setLayer('L-LABELS');
+  L(`_TEXT _J _MC ${midLabelX},-7 4 0 CHAINAGE (m)`);
+  L(`_TEXT _J _MC ${midLabelX},-22 4 0 GROUND LEVEL (m)`);
+
+  // GL profile line (PLINE)
+  setLayer('L-GL');
+  L('_PLINE');
+  let lastVal = 0;
+  rows.forEach(r => {
+    const v = parseFloat(r.gl) || 0;
+    if(v > 0){
+      L(`${r.ch},${((v - datum) * vScale).toFixed(3)}`);
+      lastVal = v;
+    }
+  });
+  L(`${closeX},${((lastVal - datum) * vScale).toFixed(3)}`);
+  L('');
+
+  // Data loop — grid lines, ticks, table values (Chainage + GL only)
+  rows.forEach(r => {
+    const x = r.ch;
+    const glVal = parseFloat(r.gl) || 0;
+
+    if(glVal > 0){
+      const glY = (glVal - datum) * vScale;
+      setLayer('L-GRID');
+      L(`_LINE ${x},0 ${x},${glY.toFixed(3)} `);
+    }
+
+    setLayer('L-FRAME');
+    L(`_LINE ${x},0 ${x},-${tLen} `);
+    L(`_LINE ${x},-15 ${x},-${(15 - tLen)} `);
+    L(`_LINE ${x},-15 ${x},-${(15 + tLen)} `);
+    L(`_LINE ${x},-30 ${x},-${(30 - tLen)} `);
+
+    setLayer('L-CHAINAGE');
+    L(`_TEXT _J _MC ${x},-7 2 90 ${fmt3(x)}`);
+
+    setLayer('L-GL');
+    L(`_TEXT _J _MC ${x},-22 2 90 ${fmt3(r.gl)}`);
+  });
+
+  // Closing vertical line
+  setLayer('L-DATUM');
+  L(`_LINE ${closeX},0 ${closeX},${yTop} `);
+
+  const blob = new Blob([scr], {type: &quot;text/plain&quot;});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = &quot;L_Section_Draw.scr&quot;;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+
+  if(!isLicenseValidLocal()){ incUsageCount(); }
+  updateUsageNote();
+}
+
+render();
+updateUsageNote();
+</script>
+
+</body>
+</html>
+"></iframe>
+  </div>
+  <div class="suite-frame-wrap" id="wrap-geoconvert">
+    <iframe id="frame-geoconvert" srcdoc="<!DOCTYPE html>
+<html lang=&quot;en&quot;>
+<head>
+<meta charset=&quot;UTF-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;>
+<title>GeoConvert Pro</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0c0e12;
+    --surface: #13161d;
+    --surface2: #1a1e28;
+    --border: #252a38;
+    --border2: #2f3547;
+    --text: #cdd5e0;
+    --muted: #5a6478;
+    --accent: #4f8ef7;
+    --accent2: #2d5cbf;
+    --green: #3ecf72;
+    --green-bg: #0d2418;
+    --red: #e05c5c;
+    --red-bg: #200f0f;
+    --yellow: #e0b84a;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── Header ── */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .logo { font-family: var(--mono); font-weight: 700; font-size: 15px; color: var(--accent); letter-spacing: 0.5px; }
+  .logo span { color: var(--muted); font-weight: 400; font-size: 11px; margin-left: 10px; letter-spacing: 2px; text-transform: uppercase; }
+  .badge { margin-left: auto; background: #1a2a1a; border: 1px solid #2a4a2a; color: var(--green); font-family: var(--mono); font-size: 9px; padding: 3px 8px; border-radius: 3px; letter-spacing: 1px; }
+
+  /* ── Layout ── */
+  .app { display: flex; flex: 1; overflow: hidden; }
+
+  /* ── Left panel ── */
+  .panel-left {
+    width: 380px;
+    flex-shrink: 0;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  /* ── Right panel ── */
+  .panel-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* ── Sections ── */
+  .section {
+    border-bottom: 1px solid var(--border);
+    padding: 16px;
+  }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  /* ── Drop zone ── */
+  .dropzone {
+    border: 1.5px dashed var(--border2);
+    border-radius: 10px;
+    padding: 28px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.18s;
+    background: var(--surface2);
+    position: relative;
+  }
+  .dropzone:hover, .dropzone.drag-over {
+    border-color: var(--accent);
+    background: #0d1a2e;
+  }
+  .dropzone input[type=file] { display: none; }
+  .dropzone-icon { font-size: 32px; margin-bottom: 8px; }
+  .dropzone-text { font-size: 13px; color: var(--muted); }
+  .dropzone-sub { font-size: 10px; color: #35404f; margin-top: 5px; font-family: var(--mono); }
+
+  /* ── File list ── */
+  .file-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+  .file-item {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 7px; padding: 8px 10px;
+  }
+  .file-icon { font-size: 18px; flex-shrink: 0; }
+  .file-name { font-family: var(--mono); font-size: 11px; color: var(--text); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .file-size { font-size: 10px; color: var(--muted); flex-shrink: 0; }
+  .file-remove { color: var(--muted); cursor: pointer; font-size: 14px; flex-shrink: 0; }
+  .file-remove:hover { color: var(--red); }
+
+  /* ── Format buttons ── */
+  .fmt-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fmt-btn {
+    flex: 1; min-width: 80px;
+    background: var(--surface2); border: 1.5px solid var(--border2);
+    color: var(--muted); border-radius: 8px; padding: 10px 6px;
+    cursor: pointer; text-align: center; transition: all 0.15s;
+    font-family: var(--mono);
+  }
+  .fmt-btn:hover { border-color: var(--accent); color: var(--text); }
+  .fmt-btn.active { border-color: var(--accent); background: #0d1a2e; color: var(--accent); }
+  .fmt-btn .fmt-icon { font-size: 18px; margin-bottom: 4px; }
+  .fmt-btn .fmt-name { font-size: 11px; font-weight: 700; text-transform: uppercase; }
+  .fmt-btn .fmt-desc { font-size: 9px; color: #35404f; margin-top: 2px; }
+  .fmt-btn.active .fmt-desc { color: var(--accent2); }
+
+  /* ── Settings ── */
+  .setting-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .setting-label { font-size: 11px; color: var(--muted); min-width: 80px; }
+  select {
+    background: var(--surface2); border: 1px solid var(--border2);
+    color: var(--text); border-radius: 6px; padding: 6px 10px;
+    font-family: var(--mono); font-size: 11px; cursor: pointer;
+  }
+  select:focus { outline: none; border-color: var(--accent); }
+
+  /* ── Convert button ── */
+  .convert-btn {
+    width: calc(100% - 32px); margin: 16px;
+    background: #1a3d22; border: 1.5px solid #2a5a33;
+    color: var(--green); border-radius: 8px; padding: 13px;
+    font-family: var(--mono); font-size: 13px; font-weight: 700;
+    cursor: pointer; letter-spacing: 1px; transition: all 0.15s;
+    text-transform: uppercase;
+  }
+  .convert-btn:hover:not(:disabled) { background: #1f4d2a; border-color: var(--green); }
+  .convert-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* ── Log panel ── */
+  .log-header {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .log-title { font-family: var(--mono); font-size: 9px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+  .log-clear { margin-left: auto; font-size: 10px; color: var(--muted); cursor: pointer; font-family: var(--mono); }
+  .log-clear:hover { color: var(--text); }
+  .log-body {
+    flex: 1; overflow-y: auto; padding: 12px 16px;
+    font-family: var(--mono); font-size: 11px; line-height: 1.7;
+  }
+  .log-line { display: flex; gap: 10px; }
+  .log-time { color: #2e3545; min-width: 60px; flex-shrink: 0; }
+  .log-msg.info { color: var(--muted); }
+  .log-msg.success { color: var(--green); }
+  .log-msg.error { color: var(--red); }
+  .log-msg.warn { color: var(--yellow); }
+
+  /* ── Output area ── */
+  .output-area {
+    border-top: 1px solid var(--border);
+    padding: 16px;
+    flex-shrink: 0;
+  }
+  .output-list { display: flex; flex-direction: column; gap: 8px; }
+  .output-item {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--green-bg); border: 1px solid #1f4a28;
+    border-radius: 8px; padding: 10px 14px;
+  }
+  .output-name { font-family: var(--mono); font-size: 11px; color: var(--green); flex: 1; }
+  .download-btn {
+    background: #1f4a28; border: 1px solid #2a6035;
+    color: var(--green); border-radius: 5px; padding: 5px 12px;
+    font-family: var(--mono); font-size: 10px; cursor: pointer;
+    text-decoration: none; transition: all 0.12s;
+  }
+  .download-btn:hover { background: #265830; }
+
+  /* ── Empty state ── */
+  .empty { color: var(--muted); font-size: 11px; font-family: var(--mono); text-align: center; padding: 20px; }
+
+  /* ── Progress bar ── */
+  .progress-wrap { height: 3px; background: var(--border); border-radius: 2px; margin: 8px 0; overflow: hidden; }
+  .progress-bar { height: 100%; background: var(--accent); border-radius: 2px; transition: width 0.3s; width: 0%; }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div style=&quot;font-size:20px&quot;>🌍</div>
+  <div class=&quot;logo&quot;>GeoConvert Pro <span>BROWSER · NO INSTALL</span></div>
+  <div style=&quot;margin-left:auto; display:flex; align-items:center; gap:12px;&quot;>
+    <div style=&quot;font-family:var(--mono); font-size:10px; color:var(--muted); letter-spacing:1px;&quot;>Made by <span style=&quot;color:var(--accent); font-weight:700;&quot;>Gulam Rabbani</span></div>
+    <div class=&quot;badge&quot;>✓ OFFLINE READY</div>
+  </div>
+</header>
+
+<div class=&quot;app&quot;>
+
+  <!-- Left Panel -->
+  <div class=&quot;panel-left&quot;>
+
+    <!-- Drop Zone -->
+    <div class=&quot;section&quot;>
+      <div class=&quot;section-label&quot;>Input Files</div>
+      <div class=&quot;dropzone&quot; id=&quot;dropzone&quot; onclick=&quot;document.getElementById('fileInput').click()&quot;>
+        <div class=&quot;dropzone-icon&quot; id=&quot;dzIcon&quot;>📁</div>
+        <div class=&quot;dropzone-text&quot;>Click or drag files here</div>
+        <div class=&quot;dropzone-sub&quot;>KML · KMZ · DXF · GeoJSON · CSV</div>
+        <input type=&quot;file&quot; id=&quot;fileInput&quot; multiple accept=&quot;.kml,.kmz,.dxf,.geojson,.json,.csv&quot;>
+      </div>
+      <div class=&quot;file-list&quot; id=&quot;fileList&quot;></div>
+    </div>
+
+    <!-- Output Format -->
+    <div class=&quot;section&quot;>
+      <div class=&quot;section-label&quot;>Convert To</div>
+      <div class=&quot;fmt-grid&quot; id=&quot;fmtGrid&quot;>
+        <div class=&quot;empty&quot;>Add files to see options</div>
+      </div>
+    </div>
+
+    <!-- Settings -->
+    <div class=&quot;section&quot;>
+      <div class=&quot;section-label&quot;>Settings</div>
+      <div class=&quot;setting-row&quot;>
+        <div class=&quot;setting-label&quot;>UTM Zone</div>
+        <select id=&quot;utmZone&quot;>
+          <option value=&quot;42&quot;>42N — Gujarat / Rajasthan (West)</option>
+          <option value=&quot;43&quot;>43N — Punjab / Haryana / Rajasthan</option>
+          <option value=&quot;44&quot; selected>44N — UP / MP / Bihar / Delhi</option>
+          <option value=&quot;45&quot;>45N — West Bengal / Jharkhand / Odisha</option>
+          <option value=&quot;46&quot;>46N — Assam / Meghalaya / Tripura</option>
+          <option value=&quot;47&quot;>47N — Manipur / Nagaland / Mizoram</option>
+          <option value=&quot;43&quot;>43N — Tamil Nadu / Karnataka</option>
+          <option value=&quot;44&quot;>44N — Andhra Pradesh / Telangana</option>
+          <option value=&quot;43&quot;>43N — Kerala / Goa</option>
+          <option value=&quot;43&quot;>43N — Maharashtra / Gujarat (South)</option>
+          <option value=&quot;44&quot;>44N — Chhattisgarh</option>
+          <option value=&quot;45&quot;>45N — Odisha (East)</option>
+          <option value=&quot;46&quot;>46N — Arunachal Pradesh / Sikkim</option>
+        </select>
+      </div>
+      <div class=&quot;setting-row&quot;>
+        <div class=&quot;setting-label&quot;>Encoding</div>
+        <select id=&quot;encoding&quot;>
+          <option value=&quot;auto&quot;>Auto (UTF-8 / UTF-16)</option>
+          <option value=&quot;utf-8&quot;>UTF-8</option>
+          <option value=&quot;utf-16&quot;>UTF-16 (Windows KML)</option>
+        </select>
+      </div>
+    </div>
+
+    <button class=&quot;convert-btn&quot; id=&quot;convertBtn&quot; disabled onclick=&quot;startConvert()&quot;>
+      ▶ &amp;nbsp; Convert
+    </button>
+  </div>
+
+  <!-- Right Panel -->
+  <div class=&quot;panel-right&quot;>
+    <div class=&quot;log-header&quot;>
+      <div class=&quot;log-title&quot;>Activity Log</div>
+      <div class=&quot;log-clear&quot; onclick=&quot;clearLog()&quot;>Clear</div>
+    </div>
+
+    <!-- Developer Photo - Center of log area -->
+    <div id=&quot;devPhotoWrap&quot; style=&quot;display:flex; flex-direction:column; align-items:center; justify-content:center; padding:18px 0 10px 0; border-bottom:1px solid var(--border); background:var(--surface);&quot;>
+      <div style=&quot;position:relative; width:90px; height:90px; border-radius:50%; border:2.5px solid var(--accent); overflow:hidden; background:var(--surface2); box-shadow:0 0 18px #4f8ef733;&quot;>
+        <img id=&quot;devPhoto&quot; src=&quot;data:image/jpeg;base64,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&quot; alt=&quot;Gulam Rabbani&quot;
+          style=&quot;width:100%; height:100%; object-fit:cover;&quot;
+          onerror=&quot;this.style.display='none'; document.getElementById('devPhotoFallback').style.display='flex';&quot;>
+        <div id=&quot;devPhotoFallback&quot; style=&quot;display:none; width:100%; height:100%; align-items:center; justify-content:center; font-size:36px; position:absolute; top:0; left:0;&quot;>👤</div>
+      </div>
+      <div style=&quot;margin-top:8px; font-family:var(--mono); font-size:11px; color:var(--accent); font-weight:700; letter-spacing:1px;&quot;>Gulam Rabbani</div>
+      <div style=&quot;font-size:9px; color:var(--muted); letter-spacing:1px; margin-top:2px;&quot;>GIS Developer</div>
+    </div>
+
+    <div class=&quot;log-body&quot; id=&quot;logBody&quot;></div>
+
+    <div class=&quot;output-area&quot; id=&quot;outputArea&quot; style=&quot;display:none&quot;>
+      <div class=&quot;section-label&quot; style=&quot;margin-bottom:10px&quot;>Output Files — Ready to Download</div>
+      <div class=&quot;progress-wrap&quot;><div class=&quot;progress-bar&quot; id=&quot;progressBar&quot;></div></div>
+      <div class=&quot;output-list&quot; id=&quot;outputList&quot;></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════
+let loadedFiles = [];
+let selectedFmt = null;
+let outputs = [];
+
+const FORMATS = {
+  kml:     { icon: '🗺️', desc: 'Google Earth',   color: '#4f8ef7' },
+  kmz:     { icon: '🗜️', desc: 'Google Earth (zipped)', color: '#4f8ef7' },
+  dxf:     { icon: '✏️', desc: 'AutoCAD/GstarCAD', color: '#e07b4f' },
+  geojson: { icon: '🌐', desc: 'Web GIS',         color: '#3ecf72' },
+  csv:     { icon: '📊', desc: 'Excel / Table',   color: '#c97af7' },
+};
+
+const SUPPORTED = {
+  kml:     ['kmz', 'dxf', 'geojson', 'csv'],
+  kmz:     ['kml', 'dxf', 'geojson', 'csv'],
+  dxf:     ['kml', 'kmz', 'csv'],
+  geojson: ['kml', 'kmz', 'dxf', 'csv'],
+  csv:     ['kml', 'kmz', 'geojson'],
+  json:    ['kml', 'kmz', 'dxf', 'csv'],
+};
+
+// ═══════════════════════════════════════════════════════
+// LOGGING
+// ═══════════════════════════════════════════════════════
+function log(msg, type='info') {
+  const body = document.getElementById('logBody');
+  const now = new Date().toLocaleTimeString('en-GB', {hour12: false});
+  const line = document.createElement('div');
+  line.className = 'log-line';
+  line.innerHTML = `<span class=&quot;log-time&quot;>${now}</span><span class=&quot;log-msg ${type}&quot;>${msg}</span>`;
+  body.appendChild(line);
+  body.scrollTop = body.scrollHeight;
+}
+function clearLog() {
+  document.getElementById('logBody').innerHTML = '';
+}
+
+// ═══════════════════════════════════════════════════════
+// FILE HANDLING
+// ═══════════════════════════════════════════════════════
+document.getElementById('fileInput').addEventListener('change', e => handleFiles(e.target.files));
+
+const dz = document.getElementById('dropzone');
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag-over'); document.getElementById('dzIcon').textContent='📂'; });
+dz.addEventListener('dragleave', () => { dz.classList.remove('drag-over'); document.getElementById('dzIcon').textContent='📁'; });
+dz.addEventListener('drop', e => {
+  e.preventDefault(); dz.classList.remove('drag-over');
+  document.getElementById('dzIcon').textContent='📁';
+  handleFiles(e.dataTransfer.files);
+});
+
+function handleFiles(fileList) {
+  const allowed = ['kml','kmz','dxf','geojson','json','csv'];
+  const valid = Array.from(fileList).filter(f => allowed.includes(ext(f.name)));
+  if (!valid.length) { log('No supported files found', 'warn'); return; }
+  loadedFiles = valid;
+  renderFileList();
+  renderFmtButtons();
+  valid.forEach(f => log(`Loaded: ${f.name} (${(f.size/1024).toFixed(1)} KB)`));
+  document.getElementById('outputArea').style.display = 'none';
+  document.getElementById('outputList').innerHTML = '';
+  outputs = [];
+}
+
+function ext(name) { return name.split('.').pop().toLowerCase(); }
+
+function renderFileList() {
+  const list = document.getElementById('fileList');
+  list.innerHTML = '';
+  loadedFiles.forEach((f, i) => {
+    const e = ext(f.name);
+    const item = document.createElement('div');
+    item.className = 'file-item';
+    item.innerHTML = `
+      <div class=&quot;file-icon&quot;>${FORMATS[e]?.icon || '📄'}</div>
+      <div class=&quot;file-name&quot;>${f.name}</div>
+      <div class=&quot;file-size&quot;>${(f.size/1024).toFixed(1)}KB</div>
+      <div class=&quot;file-remove&quot; onclick=&quot;removeFile(${i})&quot;>✕</div>`;
+    list.appendChild(item);
+  });
+}
+
+function removeFile(i) {
+  loadedFiles.splice(i, 1);
+  renderFileList();
+  renderFmtButtons();
+  if (!loadedFiles.length) document.getElementById('convertBtn').disabled = true;
+}
+
+function renderFmtButtons() {
+  const grid = document.getElementById('fmtGrid');
+  grid.innerHTML = '';
+  if (!loadedFiles.length) { grid.innerHTML = '<div class=&quot;empty&quot;>Add files to see options</div>'; return; }
+
+  const exts = [...new Set(loadedFiles.map(f => ext(f.name)))];
+  let available = SUPPORTED[exts[0]] || [];
+  if (exts.length > 1) {
+    available = available.filter(f => exts.every(e => (SUPPORTED[e]||[]).includes(f)));
+  }
+  if (!available.length) { grid.innerHTML = '<div class=&quot;empty&quot;>No conversion available for this combination</div>'; return; }
+
+  selectedFmt = available[0];
+  available.forEach(fmt => {
+    const btn = document.createElement('div');
+    btn.className = 'fmt-btn' + (fmt === selectedFmt ? ' active' : '');
+    btn.innerHTML = `<div class=&quot;fmt-icon&quot;>${FORMATS[fmt]?.icon||'📄'}</div><div class=&quot;fmt-name&quot;>.${fmt}</div><div class=&quot;fmt-desc&quot;>${FORMATS[fmt]?.desc||''}</div>`;
+    btn.onclick = () => {
+      document.querySelectorAll('.fmt-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedFmt = fmt;
+      document.getElementById('convertBtn').disabled = false;
+    };
+    grid.appendChild(btn);
+  });
+  document.getElementById('convertBtn').disabled = false;
+}
+
+// ═══════════════════════════════════════════════════════
+// COLOR HANDLING — AutoCAD Color Index (ACI) ↔ RGB ↔ KML
+// Goal: TEXT / POLYLINE / POINT colours travel through every
+// conversion &quot;as it is&quot; (exact RGB via DXF true-color group 420,
+// plus matching ACI in group 62 for legacy viewers).
+// ACI table source: ezdxf.colors.DXF_DEFAULT_COLORS (AutoCAD default palette)
+// ═══════════════════════════════════════════════════════
+const ACI_RGB_INT = [
+0,16711680,16776960,65280,65535,255,16711935,16777215,
+8421504,12632256,16711680,16744319,10813440,10834514,8323072,8339263,
+4980736,4990502,2490368,2495251,16727808,16752511,10823936,10839890,
+6566400,6577123,3289920,3294053,16737792,16755985,10827008,10841471,
+6578176,6585282,3291136,3295104,16742144,16758352,10830080,10843589,
+6589760,6594411,3294976,3297204,16746496,16760718,10833152,10845696,
+6601344,6605547,3299328,3299315,16750848,16762861,10825728,10847778,
+6612928,6616665,3300864,3301402,16728320,16739787,10825472,10845696,
+6488064,6498394,3243520,3252609,16732416,16742926,10825984,10845987,
+6491136,6500522,3244288,3253099,16736512,16746282,10826496,10846329,
+6494208,6502907,3245312,3253560,16740608,16749895,10826752,10846651,
+6497280,6505286,3245824,3253994,16744704,16753250,10827264,10846975,
+6500096,6507922,3246592,3254436,16748544,16756632,10810112,10838815,
+6499584,6510337,3210496,3217497,16728064,16737896,10792192,10825855,
+6488320,6504054,3179520,3186758,16711680,16729692,10783488,10821648,
+6479360,6493590,3162624,3171280,16711760,16729957,10785024,10822457,
+6484224,6494836,3164928,3172248,16711840,16730215,10786560,10823260,
+6489088,6496055,3167232,3173208,16711920,16730473,10788096,10824063,
+6493952,6497319,3169536,3174174,16712000,16730758,10789632,10824872,
+6498816,6498542,3171840,3175141,16712080,16731010,10791168,10825675,
+6503680,6499759,3174144,3176104,16712160,16731291,10792704,10826484,
+6508544,6500990,3176448,3177074,16712240,16731540,10794240,10827287,
+6513408,6502233,3178752,3178040,16711680,16737945,10781952,10822487,
+6488064,6504040,3165184,3171350,16711680,16742092,10772480,10821314,
+6479360,6505857,3145728,3164696,16711680,16746234,10758912,10820154,
+6470656,6507664,3133440,3158036,16711680,16750380,10745344,10818988,
+6461952,6509478,3121152,3151362,16711680,16754518,10731776,10817823,
+6453248,6511298,3108864,3144705,16711680,16758665,10718208,10816657,
+6444544,6513112,3092736,3138032,16711680,16762803,10704896,10815491,
+6435840,6514920,3080448,3131373,16711680,16766946,10689536,10814326,
+6427136,6516734,3068160,3124705,16711680,16771084,10676480,10813163,
+6418432,6584814,3055872,3192998,2434341,2434341,2697513,2697513,
+2960685,2960685,3223857,3223857,3487029,3487029,3750201,3750201,
+4013373,4013373,4276545,4276545,4539717,4539717,4802889,4802889,
+5066061,5066061,5329233,5329233,5592405,5592405,5855577,5855577,
+6118749,6118749,6381921,6381921,6645093,6645093,6908265,6908265,
+7171437,7171437,7434609,7434609,7697781,7697781,7960953,7960953,
+8224125,8224125,8487297,8487297,8750469,8750469,9013641,9013641,
+9276813,9276813,9539985,9539985,9803157,9803157,10066329,10066329,
+10329501,10329501,10592673,10592673,10855845,10855845,11119017,11119017,
+11382189,11382189,11645361,11645361,11908533,11908533,12171705,12171705,
+12434877,12434877,12698049,12698049,12961221,12961221,13224393,13224393,
+13487565,13487565,13750737,13750737,14013909,14013909,14277081,14277081,
+14540253,14540253,14803425,14803425,15066597,15066597,15329769,15329769,
+15592941,15592941,15856113,15856113,16119285,16119285,16382457,16382457,
+16645629,16645629,16908801,16908801,16579836,16579836,16250871,16250871,
+15921906,15921906,15592941,15592941,15263976,15263976,14935011,14935011,
+14606046,14606046,14277081,14277081,13948116,13948116,13619151,13619151
+];
+function aciToRgbInt(aci) {
+  if (aci >= 0 &amp;&amp; aci < ACI_RGB_INT.length) return ACI_RGB_INT[aci];
+  return ACI_RGB_INT[7]; // fallback white
+}
+function aciToHex(aci) { return rgbIntToHex(aciToRgbInt(aci)); }
+function rgbIntToHex(n) { return '#' + (n &amp; 0xFFFFFF).toString(16).padStart(6,'0').toUpperCase(); }
+function hexToRgbInt(hex) {
+  if (!hex) return null;
+  hex = hex.replace('#','');
+  return parseInt(hex, 16);
+}
+// Nearest ACI match for a given RGB hex (used only when the source colour
+// has no ACI of its own, e.g. it came from a pure true-color value)
+function rgbToNearestAci(hex) {
+  const n = hexToRgbInt(hex);
+  if (n === null || isNaN(n)) return 7;
+  const r = (n>>16)&amp;255, g=(n>>8)&amp;255, b=n&amp;255;
+  let best = 7, bestD = Infinity;
+  for (let i=1; i<256; i++) {
+    const c = ACI_RGB_INT[i];
+    const cr=(c>>16)&amp;255, cg=(c>>8)&amp;255, cb=c&amp;255;
+    const d = (r-cr)**2 + (g-cg)**2 + (b-cb)**2;
+    if (d < bestD) { bestD = d; best = i; }
+  }
+  return best;
+}
+// KML colour is &quot;aabbggrr&quot; hex. Convert to/from our internal &quot;#RRGGBB&quot;.
+function kmlColorToHex(kc) {
+  if (!kc || kc.length < 8) return null;
+  const bb = kc.slice(2,4), gg = kc.slice(4,6), rr = kc.slice(6,8);
+  return '#' + (rr+gg+bb).toUpperCase();
+}
+function hexToKmlColor(hex) {
+  if (!hex) return 'ffffffff';
+  hex = hex.replace('#','');
+  const rr = hex.slice(0,2), gg = hex.slice(2,4), bb = hex.slice(4,6);
+  return ('ff'+bb+gg+rr).toLowerCase();
+}
+function escXml(s) {
+  return String(s==null?'':s).replace(/&amp;/g,'&amp;amp;').replace(/</g,'&amp;lt;').replace(/>/g,'&amp;gt;');
+}
+
+// ═══════════════════════════════════════════════════════
+// UTM PROJECTION (Simplified WGS84 ↔ UTM)
+// ═══════════════════════════════════════════════════════
+function toUTM(lon, lat, zone) {
+  const a = 6378137, f = 1/298.257223563;
+  const b = a*(1-f), e2 = 1 - b*b/(a*a), e = Math.sqrt(e2);
+  const k0 = 0.9996;
+  const lon0 = (zone * 6 - 183) * Math.PI / 180;
+  const φ = lat * Math.PI / 180, λ = lon * Math.PI / 180;
+  const N = a / Math.sqrt(1 - e2 * Math.sin(φ)**2);
+  const T = Math.tan(φ)**2, C = (e2/(1-e2)) * Math.cos(φ)**2;
+  const A = (λ - lon0) * Math.cos(φ);
+  const e1 = (1-Math.sqrt(1-e2))/(1+Math.sqrt(1-e2));
+  const M = a*((1-e2/4-3*e2**2/64-5*e2**3/256)*φ
+            -(3*e2/8+3*e2**2/32+45*e2**3/1024)*Math.sin(2*φ)
+            +(15*e2**2/256+45*e2**3/1024)*Math.sin(4*φ)
+            -(35*e2**3/3072)*Math.sin(6*φ));
+  const x = k0*N*(A+(1-T+C)*A**3/6+(5-18*T+T**2+72*C-58*(e2/(1-e2)))*A**5/120) + 500000;
+  const y = k0*(M+N*Math.tan(φ)*(A**2/2+(5-T+9*C+4*C**2)*A**4/24+(61-58*T+T**2+600*C-330*(e2/(1-e2)))*A**6/720));
+  return { x, y: lat < 0 ? y + 10000000 : y };
+}
+
+function fromUTM(x, y, zone, south=false) {
+  const a = 6378137, f = 1/298.257223563;
+  const b = a*(1-f), e2 = 1-b*b/(a*a);
+  const k0 = 0.9996;
+  const lon0 = (zone*6-183)*Math.PI/180;
+  const e1 = (1-Math.sqrt(1-e2))/(1+Math.sqrt(1-e2));
+  const xp = x - 500000, yp = south ? y - 10000000 : y;
+  const M = yp/k0;
+  const mu = M/(a*(1-e2/4-3*e2**2/64-5*e2**3/256));
+  const φ1 = mu+(3*e1/2-27*e1**3/32)*Math.sin(2*mu)+(21*e1**2/16-55*e1**4/32)*Math.sin(4*mu)+(151*e1**3/96)*Math.sin(6*mu);
+  const N1 = a/Math.sqrt(1-e2*Math.sin(φ1)**2);
+  const T1 = Math.tan(φ1)**2, C1 = (e2/(1-e2))*Math.cos(φ1)**2;
+  const R1 = a*(1-e2)/Math.pow(1-e2*Math.sin(φ1)**2,1.5);
+  const D = xp/(N1*k0);
+  const lat = φ1-(N1*Math.tan(φ1)/R1)*(D**2/2-(5+3*T1+10*C1-4*C1**2-9*(e2/(1-e2)))*D**4/24+(61+90*T1+298*C1+45*T1**2-252*(e2/(1-e2))-3*C1**2)*D**6/720);
+  const lon = lon0+(D-(1+2*T1+C1)*D**3/6+(5-2*C1+(28*T1)-3*C1**2+8*(e2/(1-e2))+24*T1**2)*D**5/120)/Math.cos(φ1);
+  return { lon: lon*180/Math.PI, lat: lat*180/Math.PI };
+}
+
+// ═══════════════════════════════════════════════════════
+// KML PARSER
+// ═══════════════════════════════════════════════════════
+function parseKML(text) {
+  text = text.replace(/^\uFEFF/, '');
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(text, 'application/xml');
+  const ns = 'http://www.opengis.net/kml/2.2';
+  const features = [];
+
+  function parseCoords(str) {
+    return str.trim().split(/\s+/).map(t => {
+      const p = t.split(',');
+      return p.length >= 2 ? [parseFloat(p[0]), parseFloat(p[1])] : null;
+    }).filter(Boolean);
+  }
+
+  function getTagNS(el, tag) {
+    return el.getElementsByTagNameNS(ns, tag)[0] || el.getElementsByTagName(tag)[0];
+  }
+
+  // Pull our own ExtendedData fields back out (entityType, layer, color, aci, textValue, height, rotation)
+  function readExtendedData(pm) {
+    const meta = {};
+    const ed = getTagNS(pm, 'ExtendedData');
+    if (!ed) return meta;
+    const datas = ed.getElementsByTagNameNS(ns, 'Data').length ? ed.getElementsByTagNameNS(ns, 'Data') : ed.getElementsByTagName('Data');
+    for (const d of datas) {
+      const key = d.getAttribute('name');
+      const valEl = getTagNS(d, 'value');
+      if (key &amp;&amp; valEl) meta[key] = valEl.textContent;
+    }
+    return meta;
+  }
+
+  // Fallback: read colour straight from an inline <Style> block if no ExtendedData colour present
+  function readInlineStyleColor(pm) {
+    const style = getTagNS(pm, 'Style');
+    if (!style) return null;
+    const iconColor = getTagNS(style, 'IconStyle') &amp;&amp; getTagNS(getTagNS(style,'IconStyle'),'color');
+    const lineColor = getTagNS(style, 'LineStyle') &amp;&amp; getTagNS(getTagNS(style,'LineStyle'),'color');
+    const polyColor = getTagNS(style, 'PolyStyle') &amp;&amp; getTagNS(getTagNS(style,'PolyStyle'),'color');
+    const kc = (iconColor||lineColor||polyColor);
+    return kc ? kmlColorToHex(kc.textContent.trim()) : null;
+  }
+
+  const pms = doc.getElementsByTagNameNS(ns, 'Placemark');
+  const pms2 = pms.length ? pms : doc.getElementsByTagName('Placemark');
+
+  for (const pm of pms2) {
+    const nameEl = getTagNS(pm, 'name');
+    const name = nameEl?.textContent?.trim() || 'Feature';
+    const descEl = getTagNS(pm, 'description');
+    const desc = descEl?.textContent?.trim() || '';
+
+    const meta = readExtendedData(pm);
+    const color = meta.color || readInlineStyleColor(pm) || null;
+    const aci = meta.aci !== undefined ? parseInt(meta.aci) : null;
+    const layer = meta.layer || null;
+    const entityType = meta.entityType || null;
+    const textValue = meta.textValue !== undefined ? meta.textValue : null;
+    const height = meta.height !== undefined ? parseFloat(meta.height) : null;
+    const rotation = meta.rotation !== undefined ? parseFloat(meta.rotation) : null;
+    const extra = { color, aci, layer, entityType, textValue, height, rotation };
+
+    const point = getTagNS(pm, 'Point');
+    if (point) {
+      const c = getTagNS(point, 'coordinates');
+      if (c) { features.push({ name, desc, type: 'Point', coords: parseCoords(c.textContent), ...extra }); continue; }
+    }
+    const ls = getTagNS(pm, 'LineString');
+    if (ls) {
+      const c = getTagNS(ls, 'coordinates');
+      if (c) { features.push({ name, desc, type: 'LineString', coords: parseCoords(c.textContent), ...extra }); continue; }
+    }
+    const poly = getTagNS(pm, 'Polygon');
+    if (poly) {
+      const outer = getTagNS(poly, 'outerBoundaryIs') || getTagNS(poly, 'LinearRing');
+      const c = outer ? getTagNS(outer, 'coordinates') : getTagNS(poly, 'coordinates');
+      if (c) features.push({ name, desc, type: 'Polygon', coords: parseCoords(c.textContent), ...extra });
+    }
+  }
+  return features;
+}
+
+// ═══════════════════════════════════════════════════════
+// CONVERTERS
+// ═══════════════════════════════════════════════════════
+
+// KML → DXF
+function kmlToDxf(text, zone) {
+  const features = parseKML(text);
+  if (!features.length) throw new Error('No features found in KML');
+
+  // Collect the actual set of layers used so original layer names survive the round-trip.
+  const layerSet = new Map(); // name -> aci (just a sensible default colour for the layer itself)
+  features.forEach(f => {
+    const defLayer = f.type === 'Point' ? 'KML_POINTS' : f.type === 'Polygon' ? 'KML_POLYGONS' : 'KML_LINES';
+    const lname = f.layer || defLayer;
+    if (!layerSet.has(lname)) {
+      const aci = f.aci != null ? f.aci : (f.color ? rgbToNearestAci(f.color) : 7);
+      layerSet.set(lname, aci);
+    }
+  });
+  if (!layerSet.size) layerSet.set('KML_POINTS', 7);
+
+  const lines = ['0','SECTION','2','HEADER',
+    '9','$ACADVER','1','AC1018', // AutoCAD 2004 format — required for true-color (group 420)
+    '9','$INSUNITS','70','6',
+    '0','ENDSEC',
+    '0','SECTION','2','TABLES',
+    '0','TABLE','2','LAYER','70',`${layerSet.size}`];
+  layerSet.forEach((aci, lname) => {
+    lines.push('0','LAYER','2',lname,'70','0','62',`${aci}`,'6','CONTINUOUS');
+  });
+  lines.push('0','ENDTAB','0','ENDSEC','0','SECTION','2','ENTITIES');
+
+  let handle = 100;
+  let pts=0, ls=0, pg=0, txt=0;
+
+  // Returns the DXF colour group codes (62 ACI + 420 true-color) for a feature,
+  // preserving the ORIGINAL colour exactly wherever we have it.
+  function colorCodes(f) {
+    const codes = [];
+    let aci = f.aci, rgbInt = null;
+    if (f.color) rgbInt = hexToRgbInt(f.color);
+    if (aci == null &amp;&amp; rgbInt != null) aci = rgbToNearestAci(f.color);
+    if (aci == null &amp;&amp; rgbInt == null) return codes; // no colour info → BYLAYER, leave as-is
+    if (rgbInt == null &amp;&amp; aci != null) rgbInt = aciToRgbInt(aci);
+    if (aci != null) codes.push('62', `${aci}`);
+    if (rgbInt != null) codes.push('420', `${rgbInt}`);
+    return codes;
+  }
+
+  features.forEach(f => {
+    const utmCoords = f.coords.map(([lon,lat]) => toUTM(lon, lat, zone));
+    const defLayer = f.type === 'Point' ? 'KML_POINTS' : f.type === 'Polygon' ? 'KML_POLYGONS' : 'KML_LINES';
+    const layer = f.layer || defLayer;
+    const isText = (f.entityType === 'TEXT' || f.entityType === 'MTEXT' || (f.textValue !== null &amp;&amp; f.textValue !== undefined &amp;&amp; f.textValue !== ''));
+
+    if (f.type === 'Point' &amp;&amp; utmCoords.length > 0) {
+      const {x,y} = utmCoords[0];
+      const cc = colorCodes(f);
+      if (isText) {
+        // Reproduce the original TEXT entity — actual text, height, rotation, colour
+        lines.push('0','TEXT','8',layer,'5',`${handle++}`,...cc,
+                   '10',x.toFixed(3),'20',y.toFixed(3),'30','0.0',
+                   '40',`${f.height || 2.0}`,'50',`${f.rotation || 0}`,'1',f.textValue || f.name);
+        txt++;
+      } else if (f.entityType === 'POINT') {
+        // Original was a plain POINT entity — don't fabricate a label, keep it as-is
+        lines.push('0','POINT','8',layer,'5',`${handle++}`,...cc,
+                   '10',x.toFixed(3),'20',y.toFixed(3),'30','0.0');
+        pts++;
+      } else {
+        // Generic placemark (no DXF metadata) — keep the old helpful behaviour: point + name label
+        lines.push('0','POINT','8',layer,'5',`${handle++}`,...cc,
+                   '10',x.toFixed(3),'20',y.toFixed(3),'30','0.0');
+        lines.push('0','TEXT','8',layer,'5',`${handle++}`,...cc,
+                   '10',(x+1).toFixed(3),'20',(y+1).toFixed(3),'30','0.0',
+                   '40','2.0','1',f.name);
+        pts++;
+      }
+    } else if (f.type === 'LineString' &amp;&amp; utmCoords.length >= 2) {
+      const cc = colorCodes(f);
+      lines.push('0','LWPOLYLINE','8',layer,'5',`${handle++}`,...cc,
+                 '90',`${utmCoords.length}`,'70','0');
+      utmCoords.forEach(({x,y}) => lines.push('10',x.toFixed(3),'20',y.toFixed(3)));
+      ls++;
+    } else if (f.type === 'Polygon' &amp;&amp; utmCoords.length >= 3) {
+      const cc = colorCodes(f);
+      lines.push('0','LWPOLYLINE','8',layer,'5',`${handle++}`,...cc,
+                 '90',`${utmCoords.length}`,'70','1');
+      utmCoords.forEach(({x,y}) => lines.push('10',x.toFixed(3),'20',y.toFixed(3)));
+      pg++;
+    }
+  });
+
+  lines.push('0','ENDSEC','0','EOF');
+  log(`  Points: ${pts}, Lines: ${ls}, Polygons: ${pg}, Text: ${txt}`, 'info');
+  return lines.join('\r\n');
+}
+
+// DXF → KML
+function dxfToKml(text, zone) {
+  const placemarks = [];
+  const lines = text.split(/\r?\n/).map(l => l.trim());
+  let i = 0, count = 0;
+
+  // ── First pass: read the LAYER table so BYLAYER entities resolve to the
+  // colour their layer was actually assigned (instead of a generic default) ──
+  const layerColors = {};
+  {
+    let j = 0;
+    while (j < lines.length - 3) {
+      if (lines[j] === '0' &amp;&amp; lines[j+1] === 'TABLE' &amp;&amp; lines[j+2] === '2' &amp;&amp; lines[j+3] === 'LAYER') {
+        j += 4;
+        let curName = null;
+        while (j < lines.length - 1 &amp;&amp; !(lines[j] === '0' &amp;&amp; lines[j+1] === 'ENDTAB')) {
+          const code = parseInt(lines[j]); const val = lines[j+1];
+          if (lines[j] === '0' &amp;&amp; val === 'LAYER') { curName = null; }
+          else if (code === 2 &amp;&amp; curName === null) curName = val;
+          else if (code === 62 &amp;&amp; curName !== null) layerColors[curName] = Math.abs(parseInt(val));
+          j += 2;
+        }
+        break;
+      }
+      j++;
+    }
+  }
+  function resolveColor(color62, trueColor, layer) {
+    if (trueColor != null) {
+      const aci = (color62 != null &amp;&amp; color62 > 0 &amp;&amp; color62 < 256) ? color62 : null;
+      return { aci, color: rgbIntToHex(trueColor) };
+    }
+    if (color62 != null &amp;&amp; color62 > 0 &amp;&amp; color62 < 256) {
+      return { aci: color62, color: aciToHex(color62) };
+    }
+    const layerAci = layerColors[layer] != null ? layerColors[layer] : 7;
+    return { aci: layerAci, color: aciToHex(layerAci) };
+  }
+
+  // Collect entities section
+  while (i < lines.length) {
+    if (lines[i] === '0' &amp;&amp; lines[i+1] === 'SECTION' &amp;&amp; lines[i+2] === '2' &amp;&amp; lines[i+3] === 'ENTITIES') {
+      i += 4; break;
+    }
+    i++;
+  }
+
+  while (i < lines.length) {
+    if (lines[i] === '0') {
+      const etype = lines[i+1];
+      if (etype === 'ENDSEC' || etype === 'EOF') break;
+      i += 2;
+      const attrs = {};
+      const pts = [];
+      const textChunks = [];
+
+      while (i < lines.length &amp;&amp; lines[i] !== '0') {
+        const code = parseInt(lines[i++]);
+        const val = lines[i++];
+        if (code === 10) pts.push({x: parseFloat(val), y: undefined, from10: true});
+        else if (code === 20 &amp;&amp; pts.length &amp;&amp; pts[pts.length-1].from10 &amp;&amp; pts[pts.length-1].y === undefined) {
+          pts[pts.length-1].y = parseFloat(val); pts[pts.length-1].from10 = false;
+        }
+        else if (code === 11) attrs.x2 = parseFloat(val);
+        else if (code === 21) attrs.y2 = parseFloat(val);
+        else if (code === 40) attrs.r = parseFloat(val);
+        else if (code === 50) attrs.rotation = parseFloat(val);
+        else if (code === 8)  attrs.layer = val;
+        else if (code === 70) attrs.flags = parseInt(val);
+        else if (code === 90) attrs.count = parseInt(val);
+        else if (code === 62) attrs.color62 = parseInt(val);
+        else if (code === 420) attrs.trueColor = parseInt(val);
+        else if (code === 1)  textChunks.push(val);
+        else if (code === 3)  textChunks.push(val);
+      }
+
+      const validPts = pts.filter(p => p.x !== undefined &amp;&amp; p.y !== undefined);
+      const layer = attrs.layer || 'Layer0';
+      const name = `${etype}_${layer}_${count}`;
+      const colorInfo = resolveColor(attrs.color62, attrs.trueColor, layer);
+
+      if ((etype === 'TEXT' || etype === 'MTEXT') &amp;&amp; validPts.length) {
+        const ll = fromUTM(validPts[0].x, validPts[0].y, zone);
+        const textValue = textChunks.join('').replace(/\\P/g, ' ').trim() || name;
+        placemarks.push({ name: textValue, type:'Point', coords:[ll], layer, entityType: etype,
+                           textValue, height: attrs.r || 2.0, rotation: attrs.rotation || 0,
+                           aci: colorInfo.aci, color: colorInfo.color });
+        count++;
+      } else if (etype === 'POINT' &amp;&amp; validPts.length) {
+        const ll = fromUTM(validPts[0].x, validPts[0].y, zone);
+        placemarks.push({ name, type:'Point', coords:[ll], layer, entityType: 'POINT',
+                           aci: colorInfo.aci, color: colorInfo.color });
+        count++;
+      } else if (etype === 'LINE' &amp;&amp; validPts.length &amp;&amp; attrs.x2 !== undefined) {
+        const ll1 = fromUTM(validPts[0].x, validPts[0].y, zone);
+        const ll2 = fromUTM(attrs.x2, attrs.y2, zone);
+        placemarks.push({ name, type:'LineString', coords:[ll1, ll2], layer, entityType: 'LINE',
+                           aci: colorInfo.aci, color: colorInfo.color });
+        count++;
+      } else if ((etype === 'LWPOLYLINE' || etype === 'POLYLINE') &amp;&amp; validPts.length >= 2) {
+        const coords = validPts.map(p => fromUTM(p.x, p.y, zone));
+        const closed = (attrs.flags &amp; 1) === 1;
+        placemarks.push({ name, type: closed ? 'Polygon' : 'LineString', coords, layer, entityType: etype,
+                           aci: colorInfo.aci, color: colorInfo.color });
+        count++;
+      } else if (etype === 'CIRCLE' &amp;&amp; validPts.length) {
+        const r = attrs.r || 1;
+        const coords = [];
+        for (let a = 0; a <= 360; a += 10) {
+          const rad = a * Math.PI / 180;
+          const px = validPts[0].x + r * Math.cos(rad);
+          const py = validPts[0].y + r * Math.sin(rad);
+          coords.push(fromUTM(px, py, zone));
+        }
+        placemarks.push({ name, type:'Polygon', coords, layer, entityType: 'CIRCLE',
+                           aci: colorInfo.aci, color: colorInfo.color });
+        count++;
+      }
+    } else { i++; }
+  }
+
+  log(`  Entities exported: ${count}`, 'info');
+  return buildKML(placemarks, 'DXF Export');
+}
+
+// KML → GeoJSON
+function kmlToGeoJSON(text) {
+  const features = parseKML(text);
+  const fc = { type:'FeatureCollection', features: features.map(f => {
+    let geometry;
+    if (f.type === 'Point') geometry = { type:'Point', coordinates: [...f.coords[0], 0] };
+    else if (f.type === 'LineString') geometry = { type:'LineString', coordinates: f.coords.map(c=>[...c,0]) };
+    else {
+      const ring = f.coords.map(c=>[...c,0]);
+      if (JSON.stringify(ring[0]) !== JSON.stringify(ring[ring.length-1])) ring.push(ring[0]);
+      geometry = { type:'Polygon', coordinates:[ring] };
+    }
+    const properties = { name:f.name, description:f.desc };
+    // Carry DXF-origin metadata so a later GeoJSON→DXF still gets the original colour/text &quot;as it is&quot;
+    if (f.entityType) properties.entityType = f.entityType;
+    if (f.layer) properties.layer = f.layer;
+    if (f.color) properties.color = f.color;
+    if (f.aci != null) properties.aci = f.aci;
+    if (f.textValue != null &amp;&amp; f.textValue !== '') properties.textValue = f.textValue;
+    if (f.height != null) properties.height = f.height;
+    if (f.rotation != null) properties.rotation = f.rotation;
+    return { type:'Feature', properties, geometry };
+  })};
+  log(`  Features: ${features.length}`, 'info');
+  return JSON.stringify(fc, null, 2);
+}
+
+// GeoJSON → KML
+function geojsonToKml(text) {
+  const gj = JSON.parse(text);
+  const features = gj.features || (gj.type === 'Feature' ? [gj] : []);
+  const pms = features.map(f => {
+    const p = f.properties || {};
+    const name = p.name || p.NAME || 'Feature';
+    const g = f.geometry;
+    let type, coords;
+    if (!g) return null;
+    if (g.type === 'Point') { type='Point'; coords=[[g.coordinates[0], g.coordinates[1]]]; }
+    else if (g.type === 'LineString') { type='LineString'; coords=g.coordinates.map(c=>[c[0],c[1]]); }
+    else if (g.type === 'Polygon') { type='Polygon'; coords=g.coordinates[0].map(c=>[c[0],c[1]]); }
+    else return null;
+    return { name, type, coords,
+             entityType: p.entityType || null, layer: p.layer || null,
+             color: p.color || null, aci: p.aci != null ? parseInt(p.aci) : null,
+             textValue: p.textValue != null ? p.textValue : null,
+             height: p.height != null ? parseFloat(p.height) : null,
+             rotation: p.rotation != null ? parseFloat(p.rotation) : null };
+  }).filter(Boolean);
+  log(`  Features: ${pms.length}`, 'info');
+  return buildKML(pms, 'GeoJSON Export');
+}
+
+// GeoJSON → DXF
+function geojsonToDxf(text, zone) {
+  const gj = JSON.parse(text);
+  const features = gj.features || [];
+  const kmlFeatures = features.map(f => {
+    const g = f.geometry;
+    const p = f.properties || {};
+    const name = p.name || 'Feature';
+    if (!g) return null;
+    const meta = { entityType: p.entityType || null, layer: p.layer || null,
+                   color: p.color || null, aci: p.aci != null ? parseInt(p.aci) : null,
+                   textValue: p.textValue != null ? p.textValue : null,
+                   height: p.height != null ? parseFloat(p.height) : null,
+                   rotation: p.rotation != null ? parseFloat(p.rotation) : null };
+    if (g.type === 'Point') return { name, type:'Point', coords:[[g.coordinates[0],g.coordinates[1]]], ...meta };
+    if (g.type === 'LineString') return { name, type:'LineString', coords:g.coordinates.map(c=>[c[0],c[1]]), ...meta };
+    if (g.type === 'Polygon') return { name, type:'Polygon', coords:g.coordinates[0].map(c=>[c[0],c[1]]), ...meta };
+    return null;
+  }).filter(Boolean);
+  const kmlStr = buildKML(kmlFeatures, 'temp');
+  return kmlToDxf(kmlStr, zone);
+}
+
+// KML → CSV
+function kmlToCSV(text, zone) {
+  const features = parseKML(text);
+  const rows = ['Name,Type,Longitude,Latitude,Easting_UTM,Northing_UTM,UTM_Zone,Layer,EntityType,Color,ACI,TextValue,Height,Rotation'];
+  const csvSafe = v => `&quot;${String(v==null?'':v).replace(/&quot;/g,'&quot;&quot;')}&quot;`;
+  features.forEach(f => {
+    f.coords.forEach(([lon,lat]) => {
+      const {x,y} = toUTM(lon, lat, zone);
+      rows.push(`${csvSafe(f.name)},${f.type},${lon.toFixed(8)},${lat.toFixed(8)},${x.toFixed(3)},${y.toFixed(3)},${zone}N,${csvSafe(f.layer)},${csvSafe(f.entityType)},${csvSafe(f.color)},${csvSafe(f.aci)},${csvSafe(f.textValue)},${csvSafe(f.height)},${csvSafe(f.rotation)}`);
+    });
+  });
+  log(`  Rows: ${rows.length - 1}`, 'info');
+  return rows.join('\r\n');
+}
+
+// DXF → CSV
+function dxfToCSV(text, zone) {
+  const kml = dxfToKml(text, zone);
+  return kmlToCSV(kml, zone);
+}
+
+// CSV → KML / GeoJSON
+function parseCsvLine(line) {
+  const out = [];
+  let cur = '', inQ = false;
+  for (let i = 0; i < line.length; i++) {
+    const c = line[i];
+    if (inQ) {
+      if (c === '&quot;') {
+        if (line[i+1] === '&quot;') { cur += '&quot;'; i++; } else inQ = false;
+      } else cur += c;
+    } else {
+      if (c === '&quot;') inQ = true;
+      else if (c === ',') { out.push(cur); cur = ''; }
+      else cur += c;
+    }
+  }
+  out.push(cur);
+  return out.map(s => s.trim());
+}
+
+function csvToKml(text) {
+  const lines = text.split(/\r?\n/).filter(Boolean);
+  const headers = parseCsvLine(lines[0]).map(h => h.toLowerCase());
+  const lonI = headers.findIndex(h => h.includes('lon') || h === 'x' || h === 'lng');
+  const latI = headers.findIndex(h => h.includes('lat') || h === 'y');
+  const nameI = headers.findIndex(h => h.includes('name'));
+  const layerI = headers.findIndex(h => h === 'layer');
+  const entityI = headers.findIndex(h => h === 'entitytype');
+  const colorI = headers.findIndex(h => h === 'color');
+  const aciI = headers.findIndex(h => h === 'aci');
+  const textI = headers.findIndex(h => h === 'textvalue');
+  const heightI = headers.findIndex(h => h === 'height');
+  const rotI = headers.findIndex(h => h === 'rotation');
+  if (lonI < 0 || latI < 0) throw new Error('CSV must have columns with &quot;lon&quot;/&quot;lat&quot; or &quot;x&quot;/&quot;y&quot;');
+  const pms = [];
+  lines.slice(1).forEach((line, i) => {
+    const cols = parseCsvLine(line);
+    const lon = parseFloat(cols[lonI]), lat = parseFloat(cols[latI]);
+    if (isNaN(lon) || isNaN(lat)) return;
+    const name = nameI >= 0 &amp;&amp; cols[nameI] ? cols[nameI] : `Point_${i+1}`;
+    const get = idx => (idx >= 0 &amp;&amp; cols[idx] !== '' &amp;&amp; cols[idx] !== undefined) ? cols[idx] : null;
+    pms.push({ name, type:'Point', coords:[[lon,lat]],
+               layer: get(layerI), entityType: get(entityI), color: get(colorI),
+               aci: get(aciI) != null ? parseInt(get(aciI)) : null,
+               textValue: get(textI), height: get(heightI) != null ? parseFloat(get(heightI)) : null,
+               rotation: get(rotI) != null ? parseFloat(get(rotI)) : null });
+  });
+  log(`  Points: ${pms.length}`, 'info');
+  return buildKML(pms, 'CSV Export');
+}
+
+function csvToGeoJSON(text) {
+  const kml = csvToKml(text);
+  return kmlToGeoJSON(kml);
+}
+
+// ── KML builder ──
+function buildKML(placemarks, docName='Export') {
+  const lines = [
+    '<?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?>',
+    '<kml xmlns=&quot;http://www.opengis.net/kml/2.2&quot;>',
+    `<Document><name>${escXml(docName)}</name>`,
+    '<Style id=&quot;pt&quot;><IconStyle><color>ff0000ff</color><scale>1.0</scale></IconStyle></Style>',
+    '<Style id=&quot;ln&quot;><LineStyle><color>ff00ff00</color><width>2</width></LineStyle></Style>',
+    '<Style id=&quot;pg&quot;><LineStyle><color>ffff0000</color><width>2</width></LineStyle><PolyStyle><fill>0</fill></PolyStyle></Style>',
+  ];
+  placemarks.forEach(f => {
+    lines.push(`<Placemark><name>${escXml(f.name)}</name>`);
+    if (f.color) {
+      // Carry the ORIGINAL colour through as an inline style, so it renders
+      // correctly in Google Earth too, not just on the next DXF round-trip.
+      const kc = hexToKmlColor(f.color);
+      if (f.type === 'Point') {
+        lines.push(`<Style><IconStyle><color>${kc}</color><scale>1.0</scale></IconStyle></Style>`);
+      } else if (f.type === 'LineString') {
+        lines.push(`<Style><LineStyle><color>${kc}</color><width>2</width></LineStyle></Style>`);
+      } else {
+        lines.push(`<Style><LineStyle><color>${kc}</color><width>2</width></LineStyle><PolyStyle><fill>0</fill></PolyStyle></Style>`);
+      }
+    } else {
+      const style = f.type==='Point'?'pt':f.type==='LineString'?'ln':'pg';
+      lines.push(`<styleUrl>#${style}</styleUrl>`);
+    }
+    // Preserve original DXF metadata so a later KML→DXF conversion can put it back &quot;as it is&quot;
+    const metaFields = [];
+    if (f.entityType) metaFields.push(['entityType', f.entityType]);
+    if (f.layer) metaFields.push(['layer', f.layer]);
+    if (f.color) metaFields.push(['color', f.color]);
+    if (f.aci != null) metaFields.push(['aci', f.aci]);
+    if (f.textValue != null &amp;&amp; f.textValue !== '') metaFields.push(['textValue', f.textValue]);
+    if (f.height != null) metaFields.push(['height', f.height]);
+    if (f.rotation != null) metaFields.push(['rotation', f.rotation]);
+    if (metaFields.length) {
+      lines.push('<ExtendedData>' + metaFields.map(([k,v]) => `<Data name=&quot;${k}&quot;><value>${escXml(v)}</value></Data>`).join('') + '</ExtendedData>');
+    }
+    if (f.type === 'Point') {
+      lines.push(`<Point><coordinates>${f.coords[0].lon!==undefined?f.coords[0].lon.toFixed(8):f.coords[0][0].toFixed(8)},${f.coords[0].lat!==undefined?f.coords[0].lat.toFixed(8):f.coords[0][1].toFixed(8)},0</coordinates></Point>`);
+    } else if (f.type === 'LineString') {
+      const cs = f.coords.map(c=>c.lon!==undefined?`${c.lon.toFixed(8)},${c.lat.toFixed(8)},0`:`${c[0].toFixed(8)},${c[1].toFixed(8)},0`).join(' ');
+      lines.push(`<LineString><coordinates>${cs}</coordinates></LineString>`);
+    } else {
+      const ring = [...f.coords];
+      if (JSON.stringify(ring[0]) !== JSON.stringify(ring[ring.length-1])) ring.push(ring[0]);
+      const cs = ring.map(c=>c.lon!==undefined?`${c.lon.toFixed(8)},${c.lat.toFixed(8)},0`:`${c[0].toFixed(8)},${c[1].toFixed(8)},0`).join(' ');
+      lines.push(`<Polygon><outerBoundaryIs><LinearRing><coordinates>${cs}</coordinates></LinearRing></outerBoundaryIs></Polygon>`);
+    }
+    lines.push('</Placemark>');
+  });
+  lines.push('</Document></kml>');
+  return lines.join('\n');
+}
+
+// ═══════════════════════════════════════════════════════
+// KMZ (ZIP) SUPPORT — read &amp; write, no external library.
+// KMZ = a standard ZIP archive containing a doc.kml (+ optional assets).
+// Uses the browser's built-in DecompressionStream/CompressionStream
+// ('deflate-raw') so everything stays 100% offline, no CDN needed.
+// ═══════════════════════════════════════════════════════
+
+// ---- Minimal ZIP reader: returns the text of the first .kml entry found ----
+async function readKMZ(arrayBuffer) {
+  const buf = new Uint8Array(arrayBuffer);
+  const dv = new DataView(arrayBuffer);
+  // Find End Of Central Directory record (signature 0x06054b50), searching from the end.
+  let eocdOffset = -1;
+  for (let i = buf.length - 22; i >= 0 &amp;&amp; i >= buf.length - 22 - 65536; i--) {
+    if (dv.getUint32(i, true) === 0x06054b50) { eocdOffset = i; break; }
+  }
+  if (eocdOffset === -1) throw new Error('Not a valid KMZ/ZIP file');
+
+  const entryCount = dv.getUint16(eocdOffset + 10, true);
+  let cdOffset = dv.getUint32(eocdOffset + 16, true);
+
+  let kmlEntry = null;
+  for (let i = 0; i < entryCount; i++) {
+    const sig = dv.getUint32(cdOffset, true);
+    if (sig !== 0x02014b50) break; // central directory file header
+    const compMethod = dv.getUint16(cdOffset + 10, true);
+    const compSize = dv.getUint32(cdOffset + 20, true);
+    const nameLen = dv.getUint16(cdOffset + 28, true);
+    const extraLen = dv.getUint16(cdOffset + 30, true);
+    const commentLen = dv.getUint16(cdOffset + 32, true);
+    const localHeaderOffset = dv.getUint32(cdOffset + 42, true);
+    const nameBytes = buf.slice(cdOffset + 46, cdOffset + 46 + nameLen);
+    const name = new TextDecoder('utf-8').decode(nameBytes);
+
+    if (/\.kml$/i.test(name) &amp;&amp; !kmlEntry) {
+      kmlEntry = { name, compMethod, compSize, localHeaderOffset };
+    }
+    cdOffset += 46 + nameLen + extraLen + commentLen;
+  }
+  if (!kmlEntry) throw new Error('No .kml file found inside KMZ archive');
+
+  // Read local file header to find actual data offset (name/extra lengths can repeat there).
+  const lh = kmlEntry.localHeaderOffset;
+  const lhNameLen = dv.getUint16(lh + 26, true);
+  const lhExtraLen = dv.getUint16(lh + 28, true);
+  const dataStart = lh + 30 + lhNameLen + lhExtraLen;
+  const compressedData = buf.slice(dataStart, dataStart + kmlEntry.compSize);
+
+  let bytes;
+  if (kmlEntry.compMethod === 0) {
+    bytes = compressedData; // stored, no compression
+  } else if (kmlEntry.compMethod === 8) {
+    bytes = await inflateRaw(compressedData);
+  } else {
+    throw new Error('Unsupported KMZ compression method');
+  }
+  return new TextDecoder('utf-8').decode(bytes);
+}
+
+async function inflateRaw(bytes) {
+  const ds = new DecompressionStream('deflate-raw');
+  const stream = new Blob([bytes]).stream().pipeThrough(ds);
+  const out = await new Response(stream).arrayBuffer();
+  return new Uint8Array(out);
+}
+
+async function deflateRaw(bytes) {
+  const cs = new CompressionStream('deflate-raw');
+  const stream = new Blob([bytes]).stream().pipeThrough(cs);
+  const out = await new Response(stream).arrayBuffer();
+  return new Uint8Array(out);
+}
+
+// ---- Minimal ZIP writer: packs a single doc.kml into a valid .kmz ----
+async function writeKMZ(kmlText) {
+  const nameBytes = new TextEncoder().encode('doc.kml');
+  const rawData = new TextEncoder().encode(kmlText);
+  const compData = await deflateRaw(rawData);
+
+  const crc = crc32(rawData);
+  const dosTime = 0, dosDate = 0x21; // arbitrary fixed timestamp, fine for Google Earth
+
+  // Local file header
+  const lh = new Uint8Array(30 + nameBytes.length);
+  const lhv = new DataView(lh.buffer);
+  lhv.setUint32(0, 0x04034b50, true);   // local file header signature
+  lhv.setUint16(4, 20, true);           // version needed
+  lhv.setUint16(6, 0, true);            // flags
+  lhv.setUint16(8, 8, true);            // compression = deflate
+  lhv.setUint16(10, dosTime, true);
+  lhv.setUint16(12, dosDate, true);
+  lhv.setUint32(14, crc, true);
+  lhv.setUint32(18, compData.length, true);
+  lhv.setUint32(22, rawData.length, true);
+  lhv.setUint16(26, nameBytes.length, true);
+  lhv.setUint16(28, 0, true);           // extra field length
+  lh.set(nameBytes, 30);
+
+  // Central directory header
+  const cdh = new Uint8Array(46 + nameBytes.length);
+  const cdv = new DataView(cdh.buffer);
+  cdv.setUint32(0, 0x02014b50, true);   // central dir signature
+  cdv.setUint16(4, 20, true);           // version made by
+  cdv.setUint16(6, 20, true);           // version needed
+  cdv.setUint16(8, 0, true);            // flags
+  cdv.setUint16(10, 8, true);           // compression = deflate
+  cdv.setUint16(12, dosTime, true);
+  cdv.setUint16(14, dosDate, true);
+  cdv.setUint32(16, crc, true);
+  cdv.setUint32(20, compData.length, true);
+  cdv.setUint32(24, rawData.length, true);
+  cdv.setUint16(28, nameBytes.length, true);
+  cdv.setUint16(30, 0, true);           // extra length
+  cdv.setUint16(32, 0, true);           // comment length
+  cdv.setUint16(34, 0, true);           // disk number
+  cdv.setUint16(36, 0, true);           // internal attrs
+  cdv.setUint32(38, 0, true);           // external attrs
+  cdv.setUint32(42, 0, true);           // local header offset
+  cdh.set(nameBytes, 46);
+
+  const localOffset = 0;
+  const cdOffset = lh.length + compData.length;
+
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(4, 0, true);
+  ev.setUint16(6, 0, true);
+  ev.setUint16(8, 1, true);             // entries on this disk
+  ev.setUint16(10, 1, true);            // total entries
+  ev.setUint32(12, cdh.length, true);   // size of central directory
+  ev.setUint32(16, cdOffset, true);     // offset of central directory
+  ev.setUint16(20, 0, true);
+
+  return new Blob([lh, compData, cdh, eocd], { type: 'application/vnd.google-earth.kmz' });
+}
+
+// Standard CRC-32 (needed in the ZIP local/central headers)
+let CRC_TABLE = null;
+function crc32(bytes) {
+  if (!CRC_TABLE) {
+    CRC_TABLE = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+      let c = n;
+      for (let k = 0; k < 8; k++) c = (c &amp; 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      CRC_TABLE[n] = c;
+    }
+  }
+  let crc = 0xFFFFFFFF;
+  for (let i = 0; i < bytes.length; i++) {
+    crc = CRC_TABLE[(crc ^ bytes[i]) &amp; 0xFF] ^ (crc >>> 8);
+  }
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+
+// ═══════════════════════════════════════════════════════
+// MAIN CONVERT
+// ═══════════════════════════════════════════════════════
+async function startConvert() {
+  if (!loadedFiles.length || !selectedFmt) return;
+  const zone = parseInt(document.getElementById('utmZone').value);
+  const btn = document.getElementById('convertBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳  Converting...';
+
+  const outArea = document.getElementById('outputArea');
+  const outList = document.getElementById('outputList');
+  const progress = document.getElementById('progressBar');
+  outArea.style.display = 'block';
+  outList.innerHTML = '';
+  outputs = [];
+
+  log('─── Starting conversion ───', 'info');
+
+  for (let i = 0; i < loadedFiles.length; i++) {
+    const file = loadedFiles[i];
+    const fileExt = ext(file.name);
+    const outName = file.name.replace(/\.[^.]+$/, `.${selectedFmt}`);
+    progress.style.width = `${((i)/loadedFiles.length)*100}%`;
+
+    log(`Converting: ${file.name} → .${selectedFmt.toUpperCase()}`, 'info');
+
+    try {
+      const text = await readFile(file);
+      let result, mime, blob;
+
+      // KMZ is just zipped KML — readFile() already unzipped it into plain KML text,
+      // so treat the source the same as 'kml' from here on.
+      const srcExt = fileExt === 'kmz' ? 'kml' : fileExt;
+      // For KMZ output, build the KML text first (reusing all existing *ToKml logic),
+      // then zip it at the end — no duplicate conversion logic needed.
+      const targetExt = selectedFmt === 'kmz' ? 'kml' : selectedFmt;
+
+      const key = `${srcExt}_${targetExt}`;
+      switch(key) {
+        case 'kml_kml':     result = text;                       mime = 'application/vnd.google-earth.kml+xml'; break;
+        case 'kml_dxf':     result = kmlToDxf(text, zone);     mime = 'application/dxf'; break;
+        case 'kml_geojson': result = kmlToGeoJSON(text);        mime = 'application/geo+json'; break;
+        case 'kml_csv':     result = kmlToCSV(text, zone);      mime = 'text/csv'; break;
+        case 'dxf_kml':     result = dxfToKml(text, zone);      mime = 'application/vnd.google-earth.kml+xml'; break;
+        case 'dxf_csv':     result = dxfToCSV(text, zone);      mime = 'text/csv'; break;
+        case 'geojson_kml': result = geojsonToKml(text);        mime = 'application/vnd.google-earth.kml+xml'; break;
+        case 'geojson_dxf': result = geojsonToDxf(text, zone);  mime = 'application/dxf'; break;
+        case 'geojson_csv': result = kmlToCSV(geojsonToKml(text), zone); mime = 'text/csv'; break;
+        case 'json_kml':    result = geojsonToKml(text);        mime = 'application/vnd.google-earth.kml+xml'; break;
+        case 'json_dxf':    result = geojsonToDxf(text, zone);  mime = 'application/dxf'; break;
+        case 'csv_kml':     result = csvToKml(text);            mime = 'application/vnd.google-earth.kml+xml'; break;
+        case 'csv_geojson': result = csvToGeoJSON(text);        mime = 'application/geo+json'; break;
+        default: throw new Error(`Conversion ${fileExt}→${selectedFmt} not supported`);
+      }
+
+      if (selectedFmt === 'kmz') {
+        // result is KML text at this point — zip it into a real .kmz archive.
+        blob = await writeKMZ(result);
+      } else {
+        blob = new Blob([result], { type: mime });
+      }
+      const url = URL.createObjectURL(blob);
+      outputs.push({ name: outName, url, size: blob.size });
+
+      const item = document.createElement('div');
+      item.className = 'output-item';
+      item.innerHTML = `
+        <span style=&quot;font-size:18px&quot;>${FORMATS[selectedFmt]?.icon||'📄'}</span>
+        <div class=&quot;output-name&quot;>${outName} <span style=&quot;color:var(--muted);font-size:9px&quot;>${(blob.size/1024).toFixed(1)}KB</span></div>
+        <a class=&quot;download-btn&quot; href=&quot;${url}&quot; download=&quot;${outName}&quot;>⬇ Download</a>`;
+      outList.appendChild(item);
+
+      log(`✓ ${outName}`, 'success');
+    } catch(e) {
+      log(`✗ ${file.name}: ${e.message}`, 'error');
+    }
+  }
+
+  progress.style.width = '100%';
+  log(`─── Done: ${outputs.length}/${loadedFiles.length} converted ───`, outputs.length ? 'success' : 'error');
+  btn.textContent = '▶  Convert';
+  btn.disabled = false;
+}
+
+function readFile(file) {
+  // KMZ is a binary ZIP archive — read as ArrayBuffer, then unzip to get the KML text.
+  if (ext(file.name) === 'kmz') {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = async e => {
+        try {
+          const kmlText = await readKMZ(e.target.result);
+          resolve(kmlText);
+        } catch (err) { reject(err); }
+      };
+      reader.onerror = () => reject(new Error('File read failed'));
+      reader.readAsArrayBuffer(file);
+    });
+  }
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = e => resolve(e.target.result);
+    reader.onerror = () => reject(new Error('File read failed'));
+    // Auto detect UTF-16
+    const enc = document.getElementById('encoding').value;
+    if (enc === 'utf-16') {
+      reader.readAsText(file, 'utf-16');
+    } else {
+      reader.readAsText(file, 'utf-8');
+      reader.onload = e => {
+        let text = e.target.result;
+        if (text.charCodeAt(0) === 0xFFFD || text.startsWith('\uFFFD') || /\x00/.test(text.slice(0,100))) {
+          const r2 = new FileReader();
+          r2.onload = e2 => resolve(e2.target.result);
+          r2.readAsText(file, 'utf-16');
+        } else {
+          resolve(text);
+        }
+      };
+    }
+  });
+}
+
+// Init log
+log('GeoConvert Pro ready — browser-based, no install', 'success');
+log('Supports: KML/KMZ↔DXF, KML/KMZ↔GeoJSON, KML/KMZ/DXF/CSV↔any', 'info');
+</script>
+</body>
+</html>
+"></iframe>
+  </div>
+</div>
+
+<!-- About Page -->
+<div class="suite-frame-wrap" id="wrap-about">
+  <div class="static-page">
+    <div class="sp-header">
+      <button class="back-btn" onclick="switchTool('lsection')" title="Back to Home">&#8592; Back</button>
+      <div class="sp-avatar">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="32" fill="#1F4E79"/><text x="32" y="42" text-anchor="middle" font-size="28" font-family="Arial" fill="#9cc4e4" font-weight="bold">GR</text></svg>
+      </div>
+      <div>
+        <h1 class="sp-title">Civil Tools Suite</h1>
+        <p class="sp-subtitle">by <strong>Gulam Rabbani</strong> — Civil Engineer &amp; Web Developer</p>
+      </div>
+    </div>
+
+    <div class="sp-body">
+      <div class="sp-card">
+        <h2>🏗️ About This Suite</h2>
+        <p>Civil Tools Suite is a free, browser-based collection of tools designed specifically for civil engineers, surveyors, and GIS professionals. All tools run entirely in your browser — <strong>no installation, no sign-up, no server upload</strong> required. Your data stays on your device.</p>
+        <p>This suite is built with a focus on speed, accuracy, and ease of use — replacing slow desktop software for everyday engineering tasks.</p>
+      </div>
+
+      <div class="sp-card">
+        <h2>🛠️ Available Tools</h2>
+        <div class="tool-grid">
+          <div class="tool-card">
+            <div class="tool-icon">📐</div>
+            <h3>L-Section Profile Tool</h3>
+            <p>Generate professional Longitudinal Section (L-Section) profiles for roads, canals, pipelines, and any linear infrastructure. Enter chainage and ground level data, and get a ready-to-use AutoCAD script (.scr) instantly. Features include:</p>
+            <ul>
+              <li>Automatic datum calculation</li>
+              <li>Grid lines and chainage labels</li>
+              <li>Horizontal &amp; vertical scale control</li>
+              <li>Export to AutoCAD SCR format</li>
+              <li>Excel/CSV paste support</li>
+            </ul>
+          </div>
+          <div class="tool-card">
+            <div class="tool-icon">🌍</div>
+            <h3>GeoConvert Pro</h3>
+            <p>A powerful geospatial file converter supporting multiple formats. Convert between KML, KMZ, DXF, GeoJSON, and CSV with UTM zone support. Features include:</p>
+            <ul>
+              <li>KML / KMZ ↔ DXF conversion</li>
+              <li>KML / KMZ ↔ GeoJSON</li>
+              <li>CSV ↔ KML / GeoJSON</li>
+              <li>Batch file conversion</li>
+              <li>UTM zone selection</li>
+              <li>No file size limits</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="sp-card">
+        <h2>👨‍💻 About the Developer</h2>
+        <p><strong>Gulam Rabbani</strong> is a civil engineer with expertise in road design, surveying, and GIS. Passionate about combining engineering knowledge with web technology to create practical tools that save time on real projects.</p>
+        <p>These tools are built from hands-on experience in the field — solving actual problems faced by engineers every day.</p>
+      </div>
+
+      <!-- AdSense Ad -->
+      <div class="ad-slot">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-3212856514892037"
+             data-ad-slot="auto"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Contact Page -->
+<div class="suite-frame-wrap" id="wrap-contact">
+  <div class="static-page">
+    <div class="sp-header">
+      <button class="back-btn" onclick="switchTool('lsection')" title="Back to Home">&#8592; Back</button>
+      <div class="sp-avatar" style="background:#0f2d44; border-radius:50%; width:64px; height:64px; display:flex; align-items:center; justify-content:center; font-size:32px;">✉️</div>
+      <div>
+        <h1 class="sp-title">Contact &amp; Support</h1>
+        <p class="sp-subtitle">Get in touch with Gulam Rabbani</p>
+      </div>
+    </div>
+
+    <div class="sp-body">
+      <div class="sp-card contact-card">
+        <h2>📬 Get In Touch</h2>
+        <p>Have a question, bug report, feature request, or just want to say hello? Feel free to reach out — responses are typically within 24–48 hours.</p>
+
+        <div class="contact-methods">
+          <a class="contact-item" href="mailto:rabbanigulam58@gmail.com">
+            <span class="ci-icon">📧</span>
+            <div>
+              <div class="ci-label">Email</div>
+              <div class="ci-value">rabbanigulam58@gmail.com</div>
+            </div>
+          </a>
+          <div class="contact-item">
+            <span class="ci-icon">💬</span>
+            <div>
+              <div class="ci-label">Response Time</div>
+              <div class="ci-value">Within 24–48 hours</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="ci-icon">🌐</span>
+            <div>
+              <div class="ci-label">Tool Support</div>
+              <div class="ci-value">Civil Tools Suite — All tools</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sp-card">
+        <h2>💡 Feature Requests &amp; Bug Reports</h2>
+        <p>If you find a bug or have an idea for a new tool or feature, please email with the subject line:</p>
+        <div class="email-template">
+          <code>Subject: [Civil Tools] Bug Report / Feature Request</code>
+        </div>
+        <p>Include details like: which tool you were using, what you expected, and what happened instead. Screenshots are welcome!</p>
+      </div>
+
+      <div class="sp-card">
+        <h2>🤝 Collaboration &amp; Custom Tools</h2>
+        <p>Are you a civil engineering firm or organization that needs a custom browser-based tool? Get in touch to discuss collaboration or commissioned development.</p>
+        <a class="btn-contact-email" href="mailto:rabbanigulam58@gmail.com?subject=Custom Tool Inquiry — Civil Tools Suite">
+          📧 Email for Collaboration
+        </a>
+      </div>
+
+      <!-- AdSense Ad -->
+      <div class="ad-slot">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-3212856514892037"
+             data-ad-slot="auto"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Static page styles -->
+<style>
+.static-page{
+  width:100%;
+  height:100%;
+  overflow-y:auto;
+  background:#0c0e12;
+  color:#d0dce8;
+  font-family:Arial, Helvetica, sans-serif;
+}
+.sp-header{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  background:#0f2d44;
+  padding:22px 32px;
+  border-bottom:2px solid #1F4E79;
+}
+.back-btn{
+  background:rgba(79,142,247,0.15);
+  border:1px solid #4f8ef7;
+  color:#4f8ef7;
+  font-size:13px;
+  font-weight:bold;
+  padding:8px 16px;
+  border-radius:5px;
+  cursor:pointer;
+  flex-shrink:0;
+  transition:all .2s;
+  font-family:Arial, sans-serif;
+}
+.back-btn:hover{
+  background:#4f8ef7;
+  color:#fff;
+}
+.sp-avatar{ flex-shrink:0; }
+.sp-title{
+  color:#ffffff;
+  font-size:22px;
+  font-weight:bold;
+  margin:0 0 4px 0;
+}
+.sp-subtitle{
+  color:#9cc4e4;
+  font-size:13px;
+  margin:0;
+}
+.sp-body{
+  max-width:860px;
+  margin:0 auto;
+  padding:28px 24px;
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+}
+.sp-card{
+  background:#141820;
+  border:1px solid #1F4E79;
+  border-radius:8px;
+  padding:22px 26px;
+}
+.sp-card h2{
+  color:#4f8ef7;
+  font-size:16px;
+  margin:0 0 14px 0;
+  border-bottom:1px solid #1F4E79;
+  padding-bottom:8px;
+}
+.sp-card p{
+  color:#b8ccd8;
+  font-size:13.5px;
+  line-height:1.7;
+  margin:0 0 12px 0;
+}
+.sp-card ul{
+  color:#b8ccd8;
+  font-size:13px;
+  line-height:2;
+  padding-left:20px;
+  margin:8px 0 0 0;
+}
+.tool-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+@media(max-width:600px){ .tool-grid{ grid-template-columns:1fr; } }
+.tool-card{
+  background:#0f1822;
+  border:1px solid #2a4a6a;
+  border-radius:6px;
+  padding:16px 18px;
+}
+.tool-icon{ font-size:28px; margin-bottom:8px; }
+.tool-card h3{ color:#9cc4e4; font-size:14px; margin:0 0 8px 0; }
+.contact-methods{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  margin-top:16px;
+}
+.contact-item{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  background:#0f1822;
+  border:1px solid #2a4a6a;
+  border-radius:6px;
+  padding:14px 18px;
+  text-decoration:none;
+  color:inherit;
+  transition:border-color .2s;
+}
+.contact-item:hover{ border-color:#4f8ef7; }
+.ci-icon{ font-size:26px; flex-shrink:0; }
+.ci-label{ color:#9cc4e4; font-size:11px; font-weight:bold; text-transform:uppercase; letter-spacing:.5px; margin-bottom:3px; }
+.ci-value{ color:#ffffff; font-size:14px; font-weight:bold; }
+.email-template{
+  background:#0c0e12;
+  border:1px dashed #4f8ef7;
+  border-radius:4px;
+  padding:12px 16px;
+  margin:12px 0;
+}
+.email-template code{ color:#4f8ef7; font-size:13px; }
+.btn-contact-email{
+  display:inline-block;
+  margin-top:14px;
+  background:#1F4E79;
+  color:#fff;
+  text-decoration:none;
+  padding:12px 22px;
+  border-radius:5px;
+  font-weight:bold;
+  font-size:13px;
+  border:1px solid #4f8ef7;
+  transition:background .2s;
+}
+.btn-contact-email:hover{ background:#163a5c; }
+.ad-slot{
+  background:#141820;
+  border:1px solid #1F4E79;
+  border-radius:8px;
+  padding:12px;
+  min-height:90px;
+  text-align:center;
+}
+</style>
+
+<script>
+function switchTool(name){
+  document.querySelectorAll('.suite-frame-wrap').forEach(w => w.classList.remove('active'));
+  document.querySelectorAll('.suite-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('wrap-' + name).classList.add('active');
+  document.getElementById('tabBtn-' + name).classList.add('active');
+}
+</script>
+
+</body>
+</html>
